@@ -56,8 +56,7 @@
       --radius: 0.625rem;
     }
 
-    /* overflow-x: clip clips horizontal overflow WITHOUT turning <html>/<body>
-<a class="skip-link" href="#main">Skip to content</a> into a
+    /* overflow-x: clip clips horizontal overflow WITHOUT turning the page into a
        scroll container — plain overflow-x:hidden does, which causes janky/stuttery
        scrolling in Chromium-based browsers (notably Brave). scroll-behavior:smooth is
        intentionally NOT set here: it stutters on anchor jumps in Brave. Smooth anchor
@@ -870,18 +869,21 @@
 }
 </script>
 <!-- app-schema:end -->
-<link rel="stylesheet" href="site-accessibility.css?v=20261030a">
+<link rel="stylesheet" href="site-accessibility.css?v=20261212a">
 <link rel="stylesheet" href="fonts.css?v=20261030a">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-
-<nav class="navbar">
+<nav class="navbar" aria-label="Main navigation">
   <div class="container">
     <a href="#" class="nav-logo">
-      <img src="owl-logo-72.webp" alt="CryptoSage AI" width="34" height="34" fetchpriority="high">
+      <img src="owl-logo-72.webp" alt="" width="34" height="34" fetchpriority="high">
       <span><span class="gradient-text-gold">Crypto</span><span class="gradient-text-silver">Sage</span> AI</span>
     </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+    </button>
     <div class="nav-links" id="navLinks">
       <a href="#ai">AI</a>
       <a href="#exchanges">Exchanges</a>
@@ -890,13 +892,10 @@
       <a href="#faq">FAQ</a>
       <a href="https://apps.apple.com/us/app/id6792761331" class="nav-cta" target="_blank" rel="noopener">Download</a>
     </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu">
-      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
-    </button>
   </div>
 </nav>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
 <section class="hero" aria-labelledby="hero-heading">
   <div class="celestial-field" aria-hidden="true"><div class="celestial-halo"></div><div class="celestial-orbit orbit-one"></div><div class="celestial-orbit orbit-two"></div><div class="celestial-stars"></div><svg class="constellation" viewBox="0 0 700 700" fill="none"><path d="M90 220L230 128L412 186L568 88M230 128L318 330L524 418L628 302M318 330L168 486L284 608"/><g><circle cx="90" cy="220" r="3"/><circle cx="230" cy="128" r="4"/><circle cx="412" cy="186" r="3"/><circle cx="568" cy="88" r="3"/><circle cx="318" cy="330" r="4"/><circle cx="524" cy="418" r="3"/><circle cx="628" cy="302" r="3"/><circle cx="168" cy="486" r="3"/><circle cx="284" cy="608" r="3"/></g></svg></div>
@@ -1919,7 +1918,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="#" class="nav-logo"><img src="owl-logo-72.webp" alt="CryptoSage AI" width="30" height="30" loading="lazy" style="width:30px;height:30px;border-radius:50%"><span><span class="gradient-text-gold">Crypto</span><span class="gradient-text-silver">Sage</span> AI</span></a>
+        <a href="#" class="nav-logo"><img src="owl-logo-72.webp" alt="" width="30" height="30" loading="lazy" style="width:30px;height:30px;border-radius:50%"><span><span class="gradient-text-gold">Crypto</span><span class="gradient-text-silver">Sage</span> AI</span></a>
         <p>An AI built around your portfolio. Knows what you hold, where you're exposed, and what moved it.</p>
       </div>
       <div class="footer-col"><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#exchanges">Exchanges</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
@@ -1934,7 +1933,7 @@
   </div>
 </footer>
 
-<script src="site-behavior.js?v=20261030a" defer></script>
+<script src="site-behavior.js?v=20261212a" defer></script>
 
 <script src="site-gallery.js?v=20261030a" defer></script>
 </body>

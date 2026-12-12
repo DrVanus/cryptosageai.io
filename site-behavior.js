@@ -19,6 +19,9 @@
     navToggle.addEventListener('click', function () {
       setMenu(navToggle.getAttribute('aria-expanded') !== 'true');
     });
+    navToggle.closest('nav').addEventListener('focusout', function (event) {
+      if (event.relatedTarget && !this.contains(event.relatedTarget)) setMenu(false);
+    });
     navLinks.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () { setMenu(false); });
     });

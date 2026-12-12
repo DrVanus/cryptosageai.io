@@ -32,3 +32,19 @@ button:disabled { cursor: wait; opacity: .7; }
 @media (min-width: 768px) and (max-width: 900px) { .site-nav-enhanced .nav-links.open { top: 76px; } }
 
 .scroll-top:not(.show) { visibility: hidden; }
+
+/* Keep long headings and addresses readable at enlarged text sizes. */
+.section-title, .showcase-header h2, footer { overflow-wrap: anywhere; }
+.footer-grid > *, .navbar .nav-logo { min-width: 0; }
+.navbar .nav-logo { font-size: min(1.08rem, 6vw); }
+.navbar .nav-logo img, .nav-toggle { flex: none; }
+@media (max-width: 900px) {
+  .site-nav-enhanced .nav-links.open {
+    top: 100%;
+    max-height: calc(100vh - 76px);
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .nav-links.open a { flex-shrink: 0; }
+}
