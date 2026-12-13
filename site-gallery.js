@@ -20,9 +20,10 @@
     }
   }
 
-  function navigation(element, count, selection, select, enabled = () => true) {
+  function navigation(element, size, selection, select, enabled = () => true) {
     element.addEventListener('keydown', event => {
       if (!enabled() || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      const count = size();
       const keys = {ArrowLeft: selection() - 1, ArrowRight: selection() + 1, Home: 0, End: count - 1};
       if (!Object.hasOwn(keys, event.key)) return;
       event.preventDefault();
@@ -35,6 +36,7 @@
     element.addEventListener('touchcancel', () => { touch = null; });
     element.addEventListener('touchend', event => {
       if (!touch) return;
+      const count = size();
       const dx = event.changedTouches[0].clientX - touch.clientX;
       const dy = event.changedTouches[0].clientY - touch.clientY;
       touch = null;
@@ -77,15 +79,18 @@
       });
     }
     buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
-    navigation(hero, slides.length, () => requested, select);
+    navigation(hero, () => slides.length, () => requested, select);
     controls.hidden = false;
     const recover = () => { if (!revision) select(1, false, true); };
     if (slides[0].complete && !slides[0].naturalWidth) recover();
     else slides[0].addEventListener('error', recover, {once:true});
   }
 
-  const images = [...document.querySelectorAll('.phone-card .phone-front')];
-  if (!images.length || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  // Keep the three hero screens together when browsing at full size.
+  const tour = [...document.querySelectorAll('.hero-slide')];
+  const gallery = [...document.querySelectorAll('.phone-card .phone-front')];
+  let images = gallery;
+  if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
   const dialog = document.createElement('dialog');
   dialog.className = 'screen-dialog';
   dialog.setAttribute('aria-labelledby', 'screen-dialog-title');
@@ -113,7 +118,9 @@
   }
   function describe(index) {
     const image = images[index];
-    const tag = image.closest('.phone-card').querySelector('.phone-tag');
+    const tag = images === tour
+      ? hero.querySelector('button[data-slide="' + index + '"]')
+      : image.closest('.phone-card').querySelector('.phone-tag');
     dialog.querySelector('h2').textContent = tag?.textContent.trim() || 'CryptoSage AI';
     count.textContent = (index + 1) + ' / ' + images.length;
   }
@@ -149,7 +156,7 @@
   }
   prev.addEventListener('click', () => select(requested - 1));
   next.addEventListener('click', () => select(requested + 1));
-  navigation(dialog, images.length, () => requested, select, () => !stage.classList.contains('expanded'));
+  navigation(dialog, () => images.length, () => requested, select, () => !stage.classList.contains('expanded'));
   zoom.addEventListener('click', () => {
     if (stage.classList.contains('expanded')) { fit(); return; }
     stage.classList.add('expanded');
@@ -166,10 +173,12 @@
     preview.removeAttribute('src');
     preview.alt = '';
     document.documentElement.classList.remove('screen-open');
-    trigger.focus({preventScroll:true});
+    const origin = trigger.hidden ? tour.find(slide => !slide.hidden) : trigger;
+    origin?.focus({preventScroll:true});
   });
-  images.forEach((img, index) => {
+  function enablePreview(img, index, group) {
     function open() {
+      images = group;
       trigger = img;
       requested = index;
       const loaded = img.complete && img.naturalWidth;
@@ -192,5 +201,7 @@
     img.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
     });
-  });
+  }
+  tour.forEach(enablePreview);
+  gallery.forEach(enablePreview);
 })();

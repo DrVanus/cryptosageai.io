@@ -64,7 +64,7 @@ button,a,input { -webkit-tap-highlight-color: transparent; }
 .phone-back { display:none; }
 .shimmer-text { animation: none; }
 .phone-card .hero-phone-frame { border-color: rgba(219,197,153,.35); box-shadow: 0 18px 45px rgba(0,0,0,.3); }
-.phone-card .phone-front { cursor: zoom-in; }
+.phone-card .phone-front, .hero-slide[role="button"] { cursor: zoom-in; }
 .feature-card,.price-card { background: linear-gradient(150deg,#131d23,#0e151b); border-color: var(--border); }
 .price-card.popular { background: linear-gradient(150deg,#21271e,#111c21); }
 .download-action { margin: 28px 0; text-align: center; }
@@ -126,7 +126,7 @@ html.screen-open { overflow:hidden; }
 .toggle-btn { min-height: 44px; }
 @media(max-width:767px) { .footer-col a { display:inline-flex; min-height:44px; align-items:center; } }
 
-.phone-front:focus-visible { outline:3px solid var(--starlight); outline-offset:-5px; }
+.phone-front:focus-visible, .hero-slide:focus-visible { outline:3px solid var(--starlight); outline-offset:-5px; }
 
 /* Give questions and their answers room at large type sizes. */
 .section-title, .section-desc, .hero .subtitle, .showcase-header h2 { text-wrap: balance; }

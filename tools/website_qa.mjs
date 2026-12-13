@@ -97,6 +97,20 @@ async function interactions(page,label,width) {
     await controls.first().focus();await page.keyboard.press('Space');return seen;
   });
 
+  await check(label,'Hero opens at the current screen and stays in its three-screen tour',async()=>{
+    const first=page.locator('.hero-slide').first(), dialog=page.locator('.screen-dialog');
+    assert((await first.getAttribute('src')).startsWith('hero-portfolio-'));
+    await first.press('Enter');
+    await dialog.waitFor({state:'visible'});
+    assert.equal(await dialog.locator('h2').innerText(),'Portfolio');
+    await page.keyboard.press('ArrowLeft');
+    await page.waitForFunction(()=>document.querySelector('.screen-step').textContent==='3 / 3' &&
+      document.querySelector('.screen-stage img').src.includes('app-ai-action-'));
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({state:'hidden'});
+    await page.waitForFunction(()=>document.activeElement===document.querySelector('.hero-slide'));
+  });
+
   await check(label,'Screenshot enlargement: Enter and click open dialog; Escape/close restore focus',async()=>{
     const images=page.locator('.phone-card .phone-front');
     assert(await images.count()>=3);
