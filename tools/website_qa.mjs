@@ -165,6 +165,11 @@ async function scenario({label,width,height=900,js=true,blocked=false,motion='no
       const result=await page.evaluate(()=>{const width=document.documentElement.clientWidth;return {width,scrollWidth:document.documentElement.scrollWidth,escaped:[...document.querySelectorAll('h1,h2,h3,.hero-text,.hero-kicker,.hero .subtitle,.platform-badge,.hero-buttons,.price-card,.faq-q,.hero-view-controls')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&getComputedStyle(e).display!=='none'&&(r.left < -1||r.right>width+1);}).map(e=>({tag:e.tagName,class:e.className,text:e.textContent.trim().slice(0,60),left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right}))};});
       assert(result.scrollWidth<=result.width+1,JSON.stringify(result));assert.deepEqual(result.escaped,[]);return result;
     });
+    if(label==='tablet-landscape')await check(label,'All screenshot controls fit before scrolling',async()=>{
+      const bounds=await page.locator('.hero-view-controls').boundingBox();
+      assert(bounds && bounds.y >= 0 && bounds.y + bounds.height <= height,JSON.stringify(bounds));
+      return bounds;
+    });
     await check(label,'Scroll-reveal content stays readable after full-page traversal',async()=>{
       const hidden=await page.locator('.anim').evaluateAll(es=>es.filter(e=>{const s=getComputedStyle(e);return Number(s.opacity)<.9||s.visibility==='hidden';}).map(e=>e.textContent.trim().slice(0,80)));
       assert.deepEqual(hidden,[]);return {visible:await page.locator('.anim').count()};
@@ -245,6 +250,7 @@ async function secondaryPages(){
 
 try{
   for(const width of [375,390,768,1440])await scenario({label:'responsive-'+width,width});
+  await scenario({label:'tablet-landscape',width:1133,height:744});
   await scenario({label:'reduced-motion',width:390,motion:'reduce'});
   await scenario({label:'no-javascript',width:390,js:false,blocked:true});
   await scenario({label:'blocked-third-party',width:390,blocked:true});

@@ -53,6 +53,21 @@
     const note = status.textContent;
     status.setAttribute('role', 'status');
     let requested = 0, revision = 0, timer;
+    // Fade the old screen over a decoded, opaque replacement. The temporary
+    // image carries no slide identity or controls and never affects layout.
+    function dissolve(next) {
+      const current = slides.find(image => !image.hidden);
+      if (!current || current === next) return;
+      hero.querySelector('.departing')?.remove();
+      if (reduced.matches || !current.animate || !current.naturalWidth) return;
+      const layer = new Image();
+      layer.className = 'departing';
+      layer.alt = '';
+      layer.src = current.currentSrc || current.src;
+      current.parentElement.append(layer);
+      const fade = layer.animate([{opacity:1},{opacity:0}], {duration:210, easing:'ease-in-out', fill:'forwards'});
+      fade.onfinish = fade.oncancel = () => layer.remove();
+    }
     async function select(index, keyboard, recovering = false) {
       const ticket = ++revision;
       requested = index;
@@ -72,6 +87,7 @@
       if (ticket !== revision) return;
       clearTimeout(timer);
       status.textContent = note;
+      dissolve(slides[index]);
       slides.forEach((slide, i) => {
         slide.hidden = i !== index;
         slide.setAttribute('aria-hidden', String(i !== index));
