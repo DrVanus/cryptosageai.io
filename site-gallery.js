@@ -182,6 +182,8 @@
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
+    // A queued close event may arrive after the next screenshot has opened.
+    if (dialog.open) return;
     ++revision;
     clearTimeout(delay);
     status.textContent = '';
@@ -194,6 +196,9 @@
   });
   function enablePreview(img, index, group) {
     function open() {
+      ++revision;
+      clearTimeout(delay);
+      status.textContent = '';
       images = group;
       trigger = img;
       requested = index;
