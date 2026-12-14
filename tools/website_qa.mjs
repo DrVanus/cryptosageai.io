@@ -120,6 +120,7 @@ async function interactions(page,label,width) {
     await trigger.focus();await page.keyboard.press('Enter');
     assert(await dialog.isVisible());assert.equal(await dialog.getAttribute('open'),'');
     const src=await trigger.getAttribute('src');
+    await dialog.locator('.screen-stage img').waitFor({state:'visible'});
     assert.equal(await dialog.locator('img').getAttribute('src'),await trigger.evaluate(e=>e.currentSrc||e.src));
     assert.equal(await dialog.locator('img').getAttribute('alt'),await trigger.getAttribute('alt'));
     await page.keyboard.press('Escape');
@@ -128,6 +129,24 @@ async function interactions(page,label,width) {
     await dialog.getByRole('button',{name:'Close screenshot'}).click();
     assert.equal(await dialog.isVisible(),false);assert(await second.evaluate(e=>document.activeElement===e));
     return {source:src};
+  });
+  await check(label,'A queued close cannot clear the next screenshot',async()=>{
+    const result=await page.evaluate(async()=>{
+      const dialog=document.querySelector('.screen-dialog');
+      const [first,second]=document.querySelectorAll('.phone-card .phone-front');
+      await Promise.all([first.decode(),second.decode()]);
+      first.click();
+      const closed=new Promise(resolve=>dialog.addEventListener('close',resolve,{once:true}));
+      dialog.close();
+      second.click();
+      await closed;
+      const image=dialog.querySelector('.screen-stage img');
+      return {open:dialog.open,visible:!image.hidden,correct:image.src===(second.currentSrc||second.src),
+        locked:document.documentElement.classList.contains('screen-open')};
+    });
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(()=>!document.documentElement.classList.contains('screen-open'));
+    assert.deepEqual(result,{open:true,visible:true,correct:true,locked:true});
   });
 
 }
