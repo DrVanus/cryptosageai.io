@@ -1,0 +1,97 @@
+/* Shared screenshot viewer. At rest the entire image fits between the bars. */
+a[data-preview], a[data-preview-ref] { cursor: zoom-in; }
+html.preview-open, html.preview-open body { overflow: hidden; overscroll-behavior: none; }
+dialog.preview-box {
+  position: fixed; inset: 0; box-sizing: border-box; margin: auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+  background: #0a0d13; color: #f3f5fa; border: 0; border-radius: 0; overflow: hidden;
+  font: 500 15px/1.35 system-ui, sans-serif; text-align: center; color-scheme: dark;
+}
+dialog.preview-box[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; }
+.preview-box::backdrop { background: #090b10; }
+.preview-box [hidden], .preview-box .preview-status:empty { display: none; }
+.preview-box .preview-bar, .preview-box .preview-tools {
+  display: flex; align-items: center; justify-content: center; min-width: 0; gap: 4px;
+}
+.preview-box .preview-bar { padding: 7px clamp(6px,1.7vw,24px); }
+.preview-box .preview-heading { text-align: left; flex: 1; min-width: 0; padding-inline: 6px; }
+.preview-box .preview-label, .preview-box .preview-note {
+  margin: 0; font: inherit; color: inherit; letter-spacing: normal; text-transform: none;
+  overflow-wrap: anywhere; max-height: 2.75em; overflow: auto; max-width: none;
+}
+.preview-box .preview-label { font-size: 16px; font-weight: 620; }
+.preview-box .preview-note { font-size: 13px; color: #c1c9d8; }
+.preview-box :is(button,a) {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  box-sizing: border-box; width: auto; min-width: 44px; height: 44px;
+  border: 0; border-radius: 13px; margin: 0; padding: 0 10px; color: inherit;
+  cursor: pointer; font: inherit; text-decoration: none; touch-action: manipulation;
+  appearance: none; background: transparent; box-shadow: none; transform: none;
+}
+.preview-box button:disabled { opacity: .36; cursor: default; }
+.preview-box .preview-tools { background: #ffffff0d; box-shadow: inset 0 0 0 1px #ffffff13; border-radius: 15px; }
+.preview-box :is(.preview-icon,.preview-arrow) { background: #ffffff0e; }
+@media (hover:hover) {
+  .preview-box :is(a,button:enabled):hover { background: #ffffff20; color: #fff; }
+}
+.preview-box svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.preview-box .preview-count, .preview-box .preview-fit { min-width: 56px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.preview-box .preview-count { color: #c8d1df; }
+.preview-box .preview-foot { gap: clamp(8px,2vw,26px); }
+.preview-box .preview-stage {
+  position: relative; min-width: 0; min-height: 0; overflow: hidden; isolation: isolate;
+  background: radial-gradient(ellipse at center,#1c2332,#080a0f 85%); touch-action: none;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: contain;
+}
+.preview-box .preview-stage img {
+  position: absolute; top: 0; left: 0; display: block; margin: 0; padding: 0; border: none;
+  border-radius: 0; min-width: 0; min-height: 0; max-width: none; max-height: none;
+  box-shadow: none; transition: none; cursor: zoom-in; -webkit-user-drag: none;
+}
+.preview-box .is-large img { cursor: grab; }
+.preview-box .is-large:active img { cursor: grabbing; }
+.preview-box .preview-status {
+  position: absolute; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom));
+  transform: translateX(-50%); width: max-content; max-width: 90%; background: #161a21ed;
+  border-radius: 10px; padding: 6px 10px; font-size: 14px; pointer-events: none;
+}
+.preview-box :focus-visible, a[data-preview]:focus-visible, a[data-preview-ref]:focus-visible {
+  outline: 3px solid var(--preview-accent,#ffda91); outline-offset: 1px;
+}
+.preview-box .preview-stage:focus-visible { outline-offset: -3px; }
+@media (max-width: 540px), (max-height: 490px) {
+  .preview-box .preview-bar { padding: 4px; gap: 2px; }
+  .preview-box .preview-label { font-size: 14px; }
+  .preview-box .preview-note { font-size: 12px; }
+  .preview-box .preview-tools { gap: 0; }
+}
+@media (max-height: 490px) and (min-width: 540px) {
+  dialog.preview-box[open] { grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto 1fr; }
+  .preview-box .preview-stage { grid-area: 2/1/3/3; }
+  .preview-box .preview-status { bottom: 8px; }
+}
+.preview-box .preview-fit { flex-direction: column; gap: 1px; padding-inline: 4px; }
+.preview-box .preview-fit:disabled { opacity: 1; }
+.preview-box .preview-fit span + span { font-size: 12px; color: #bed6ff; }
+@media (max-width: 360px) {
+  .preview-box .preview-count { min-width: 42px; font-size: 12px; }
+  .preview-box .preview-fit { min-width: 48px; }
+}
+
+[data-enlarge], [data-enlarge] img { cursor: zoom-in; }
+[data-enlarge]:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* The locator sits in the header, never over the screenshot. */
+.preview-box .preview-locator {
+  position: relative; flex: none; margin-inline: 3px; overflow: hidden;
+  border-radius: 3px; box-shadow: 0 0 0 1px #ffffff36; pointer-events: none;
+}
+.preview-box .preview-locator canvas { display: block; width: 100%; height: 100%; }
+.preview-box .preview-locator span {
+  position: absolute; box-sizing: border-box; border: 1.5px solid #9be5ff;
+  box-shadow: 0 0 0 40px #0309139c, inset 0 0 0 1px #00142d9e;
+}
+.preview-box:has(.preview-stage.is-large) .preview-note {
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #acdfff;
+}

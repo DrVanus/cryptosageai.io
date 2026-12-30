@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090e12">
+
+  <title>CryptoSage AI — Crypto Portfolio Tracker and AI Market Analysis</title>
+  <meta name="description" content="Track your crypto across exchanges and wallets. Explore possible reasons for price moves, compare AI forecasts and see how a change could affect your portfolio.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cryptosageai.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CryptoSage AI — Crypto Portfolio Tracker and AI Market Analysis">
+  <meta property="og:description" content="Explore what’s moving crypto prices, compare AI forecasts and see how a price change could affect your portfolio.">
+  <meta property="og:url" content="https://cryptosageai.io/">
+  <meta property="og:site_name" content="CryptoSage AI">
+  <meta property="og:image" content="https://cryptosageai.io/banner.jpg?v=20261213a">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CryptoSage AI owl logo. Track your crypto across accounts. Ask AI what moved and why. cryptosageai.io">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@CryptoSageAI">
+  <meta name="twitter:title" content="CryptoSage AI">
+  <meta name="twitter:description" content="Explore what’s moving crypto prices, compare AI forecasts and see how a price change could affect your portfolio.">
+  <meta name="twitter:image" content="https://cryptosageai.io/banner.jpg?v=20261213a">
+  <meta name="twitter:image:alt" content="CryptoSage AI owl logo. Track your crypto across accounts. Ask AI what moved and why. cryptosageai.io">
+  <link rel="icon" href="favicon.ico?v=cbb186c7ccac" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=44259cecde40">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=f56db26b446b">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=0605b080ae6b">
+
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BEYDD9LHM1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-BEYDD9LHM1');
+  </script>
+
+  <link rel="preload" as="image" href="screens/76/phone-watchlist-sm.webp" fetchpriority="high">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #010100;
+      --fg: #eeeeee;
+      --card: #060403;
+      --card-fg: #eeeeee;
+      --primary: #d09945;
+      --primary-fg: #030303;
+      --muted: #110c09;
+      --muted-fg: gray;
+      --accent: #251804;
+      --accent-fg: #eeeeee;
+      --border: rgba(208,153,69,0.12);
+      --gold-glow: rgba(208,153,69,0.08);
+      --radius: 0.625rem;
+    }
+
+    /* overflow-x: clip clips horizontal overflow WITHOUT turning the page into a
+       scroll container — plain overflow-x:hidden does, which causes janky/stuttery
+       scrolling in Chromium-based browsers (notably Brave). scroll-behavior:smooth is
+       intentionally NOT set here: it stutters on anchor jumps in Brave. Smooth anchor
+       scrolling is handled in JS below (honouring prefers-reduced-motion). */
+    html { overflow-x: clip; scroll-padding-top: 80px; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+
+    .gradient-text-gold {
+      background: linear-gradient(135deg, #f5d98e 0%, #d09945 50%, #b8860b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      padding-bottom: 0.12em;
+      margin-bottom: -0.12em;
+    }
+    .gradient-text-silver {
+      background: linear-gradient(135deg, #e8e8e8 0%, silver 50%, #a8a9ad 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      padding-bottom: 0.12em;
+      margin-bottom: -0.12em;
+    }
+
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #e8b84b, #c48a2a);
+      color: #000000;
+      font-weight: 700; font-size: 0.9rem; font-family: inherit;
+      border-radius: 12px; border: none; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(208,153,69,0.25);
+      transition: all 0.2s ease;
+      letter-spacing: 0.01em;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(208,153,69,0.4); background: linear-gradient(135deg, #f0c65a, #d09945); }
+    .btn-gold svg { width: 16px; height: 16px; }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px;
+      background: rgba(208,153,69,0.05);
+      color: #d4b068;
+      font-weight: 600; font-size: 0.9rem; font-family: inherit;
+      border-radius: 12px; border: 1px solid var(--border); cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover { background: rgba(208,153,69,0.1); border-color: rgba(208,153,69,0.3); }
+
+    .section-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--primary); margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 2.5rem; font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .section-desc {
+      font-size: 1.05rem; color: var(--muted-fg);
+      max-width: 600px; margin-top: 14px; line-height: 1.65;
+    }
+
+    section { padding: 96px 0; }
+
+    .section-divider {
+      height: 1px; max-width: 768px; margin: 0 auto;
+      background: linear-gradient(90deg, transparent, rgba(208,153,69,0.2), transparent);
+      position: relative;
+    }
+    .section-divider::after {
+      content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+      width: 200px; height: 16px;
+      background: radial-gradient(ellipse, rgba(208,153,69,0.08), transparent);
+    }
+
+    /* Icons */
+    .icon-box {
+      width: 42px; height: 42px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(208,153,69,0.08);
+      border: 1px solid var(--border);
+      border-radius: 10px; flex-shrink: 0;
+    }
+    .icon-box svg { width: 20px; height: 20px; color: var(--primary); stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Animations */
+    @keyframes fade-in-up {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.3; transform: translate(-50%,-50%) scale(1); }
+      50% { opacity: 0.55; transform: translate(-50%,-50%) scale(1.05); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .anim { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+    .anim.visible { opacity: 1; transform: translateY(0); }
+    .anim-d1 { transition-delay: 0.1s; }
+    .anim-d2 { transition-delay: 0.2s; }
+    .anim-d3 { transition-delay: 0.3s; }
+    .anim-d4 { transition-delay: 0.4s; }
+    .anim-d5 { transition-delay: 0.5s; }
+    .anim-d6 { transition-delay: 0.6s; }
+    .anim-d7 { transition-delay: 0.7s; }
+
+    /* Shimmer on gradient text */
+    .shimmer-text {
+      background: linear-gradient(90deg, #f5d98e 0%, #d09945 40%, #f5d98e 60%, #d09945 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      padding-bottom: 0.12em;
+      margin-bottom: -0.12em;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* Dot grid background */
+    .dot-grid {
+      background-image: radial-gradient(rgba(208,153,69,0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Platform badge */
+    .platform-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 16px; border-radius: 20px;
+      background: rgba(208,153,69,0.05);
+      border: 1px solid var(--border);
+      font-size: 0.78rem; font-weight: 500; color: var(--muted-fg);
+      margin-bottom: 20px;
+      animation: fade-in-up 0.8s ease both;
+    }
+    .platform-badge span { color: #d4b068; }
+
+    /* Screenshot vignette — disabled */
+    .phone-vignette {
+      display: none;
+    }
+
+    /* Mode label — hidden */
+    .mode-label { display: none; }
+
+    /* Scroll to top */
+    .scroll-top {
+      position: fixed; bottom: 24px; right: 24px; z-index: 50;
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(208,153,69,0.15); border: 1px solid var(--border);
+      border-radius: 10px; cursor: pointer;
+      opacity: 0; transform: translateY(10px);
+      transition: all 0.3s ease; pointer-events: none;
+    }
+    .scroll-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .scroll-top:hover { background: rgba(208,153,69,0.25); }
+    .scroll-top svg { width: 18px; height: 18px; color: var(--primary); stroke: currentColor; fill: none; stroke-width: 2.5; }
+
+    /* Pricing toggle */
+    .pricing-toggle {
+      display: flex; gap: 4px; justify-content: center; margin-top: 20px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 4px; display: inline-flex;
+    }
+    .pricing-toggle-wrap { text-align: center; margin-top: 20px; }
+    .toggle-btn {
+      padding: 8px 20px; border-radius: 8px; border: none;
+      background: transparent; color: var(--muted-fg);
+      font-size: 0.85rem; font-weight: 600; font-family: inherit;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .toggle-btn.active { background: linear-gradient(135deg, #e8b84b, #c48a2a); color: #000; }
+    .toggle-save { font-size: 0.7rem; color: #d4b068; font-weight: 600; opacity: 0.8; }
+
+    /* ── Navbar ── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(1,1,0,0.7);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid var(--border);
+      /* Promote to its own compositing layer so the backdrop-filter blur doesn't force
+         the whole page to re-composite on every scroll frame (major Brave scroll-jank fix). */
+      transform: translateZ(0);
+      will-change: transform;
+    }
+    .navbar .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; }
+    .nav-logo img { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 12px rgba(208,153,69,0.15); }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a { font-size: 0.85rem; color: var(--muted-fg); transition: color 0.2s; font-weight: 500; }
+    .nav-links a:hover { color: var(--fg); }
+    .nav-links a.nav-cta {
+      padding: 8px 18px; background: linear-gradient(135deg, #e8b84b, #c48a2a);
+      color: #000000; font-weight: 700; font-size: 0.8rem;
+      border-radius: 8px; transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(208,153,69,0.3);
+    }
+    .nav-links a.nav-cta:hover { color: #000000; box-shadow: 0 4px 16px rgba(208,153,69,0.4); background: linear-gradient(135deg, #f0c65a, #d09945); }
+    .nav-toggle { display: none; background: none; border: none; color: var(--fg); cursor: pointer; padding: 4px; }
+    .nav-toggle svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 140px 0 80px; text-align: center; position: relative; overflow: hidden;
+    }
+    .hero-layout {
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .hero-text { }
+    .hero-screenshot { }
+    /* Hero goes 2-column from iPad portrait up */
+    @media (min-width: 720px) {
+      .hero-layout {
+        flex-direction: row; align-items: center; gap: 40px; text-align: left;
+      }
+      .hero-text { flex: 1; min-width: 0; }
+      .hero-screenshot { margin-top: 0 !important; flex-shrink: 0; }
+      .hero h1 { margin: 0; }
+      .hero .subtitle { margin: 20px 0 0; }
+      .hero-buttons { justify-content: flex-start; }
+      .hero .platform-badge { display: inline-flex; }
+    }
+    /* Tablet portrait tuning (720–1099px): tighter type, smaller phone */
+    @media (min-width: 720px) and (max-width: 1099px) {
+      .hero { padding: 120px 0 60px; }
+      .hero h1 { font-size: 2.4rem; }
+      .hero .subtitle { font-size: 0.98rem; max-width: none; }
+      .hero-phone-frame { max-width: 240px; }
+    }
+    @media (min-width: 1100px) {
+      .hero-layout { gap: 56px; }
+      .hero-phone-frame { max-width: 320px; }
+    }
+    @media (min-width: 1100px) and (max-width: 1250px) {
+      .hero h1 { font-size: 2.8rem; }
+      .hero-phone-frame { max-width: 280px; }
+      .hero-layout { gap: 40px; }
+    }
+    .hero::before {
+      content: ''; position: absolute; top: calc(30% - var(--parallax, 0px)); left: 50%;
+      width: 800px; height: 600px;
+      background: radial-gradient(ellipse, rgba(208,153,69,0.07), transparent 65%);
+      pointer-events: none;
+      animation: pulse-glow 5s ease-in-out infinite;
+    }
+    .hero::after {
+      content: ''; position: absolute; top: 60%; left: 30%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(208,153,69,0.04), transparent 60%);
+      pointer-events: none;
+      animation: pulse-glow 7s ease-in-out 1s infinite;
+    }
+    .hero h1 {
+      font-size: 3.5rem; font-weight: 800; line-height: 1.16;
+      letter-spacing: -0.03em; max-width: 800px; margin: 0 auto;
+      animation: fade-in-up 0.8s ease both;
+      position: relative;
+    }
+    .hero .subtitle {
+      font-size: 1.1rem; color: var(--muted-fg); max-width: 580px;
+      margin: 20px auto 0; line-height: 1.7;
+      animation: fade-in-up 0.8s ease 0.15s both;
+      position: relative;
+    }
+    .hero-buttons {
+      display: flex; gap: 14px; justify-content: center; margin-top: 32px; flex-wrap: wrap;
+      animation: fade-in-up 0.8s ease 0.3s both;
+      position: relative;
+    }
+    @keyframes crossfade {
+      0%, 42% { opacity: 1; }
+      50%, 92% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    .hero-screenshot {
+      margin-top: 56px; display: flex; justify-content: center;
+      animation: fade-in-up 0.8s ease 0.45s both;
+      position: relative;
+    }
+    .hero-phone-wrap {
+      position: relative; display: inline-block;
+    }
+    /* Gold glow behind phone */
+    .hero-phone-wrap::before {
+      content: ''; position: absolute; inset: -32px;
+      border-radius: 3rem;
+      background: radial-gradient(ellipse, rgba(208,153,69,0.12), transparent 70%);
+      filter: blur(30px);
+      pointer-events: none;
+    }
+    /* Phone frame container */
+    .hero-phone-frame {
+      position: relative;
+      border-radius: 2.5rem;
+      border: 2.5px solid rgba(208,153,69,0.25);
+      background: #000;
+      padding: 8px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(208,153,69,0.1), 0 0 80px rgba(208,153,69,0.06);
+      overflow: hidden;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+    .hero-phone-frame .phone-screen {
+      position: relative;
+      border-radius: 2rem;
+      overflow: hidden;
+      aspect-ratio: 1320 / 2868;  /* iPhone 16 Pro Max — locks natural phone aspect */
+    }
+    .hero-phone-frame img {
+      width: 100%; height: 100%; display: block;
+      object-fit: cover;
+      border-radius: 2rem;
+    }
+    .hero-phone-frame .phone-back {
+      position: absolute; top: 0; left: 0;
+    }
+    .hero-phone-frame .phone-front {
+      position: relative; z-index: 1;
+      animation: crossfade 10s ease-in-out infinite;
+    }
+
+    /* Hero rotator: 8-slide tour of the app's best screens (40s cycle).
+       hs-1 is an ALWAYS-OPAQUE base layer in normal flow (it sizes the
+       aspect-ratio box); the others are overlays that each fade in above it
+       for ~5s. Because the base never fades, no combination of animation
+       states can show a blank frame. */
+    .hero-rotator .hero-slide {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 2rem;
+    }
+    .hero-rotator .hs-1 { position: relative; }
+    .hero-rotator .hero-slide:not(.hs-1) {
+      opacity: 0;
+      animation: hero-overlay 40s linear infinite;
+    }
+    /* Each overlay owns a contiguous 5s slot and crossfades directly into the
+       next one, so the tour never snaps back to the base between slides. The
+       base (hs-1) is always opaque underneath as a blank-frame guarantee and
+       gets its own turn during the 0-5s slot at the loop point.
+       Slot math (40s cycle): opaque 0.5s-5s of local time = 1.25%-12.5%,
+       fade out by 6s = 15%; the next slide (delay +5s) fades in over that gap. */
+    @keyframes hero-overlay {
+      0% { opacity: 0; }
+      1.25%, 12.5% { opacity: 1; }
+      15%, 100% { opacity: 0; }
+    }
+    /* NOTE: these must match the specificity of the shorthand rule above
+       (.hero-rotator .hero-slide:not(.hs-1), which is 3 classes) or the
+       shorthand `animation:` resets animation-delay back to 0s and every
+       overlay animates in lockstep — collapsing the tour to 2 visible frames.
+       Including .hero-slide gives equal specificity; later source order wins. */
+    .hero-rotator .hero-slide.hs-2 { animation-delay: 5s; }
+    .hero-rotator .hero-slide.hs-3 { animation-delay: 10s; }
+    .hero-rotator .hero-slide.hs-4 { animation-delay: 15s; }
+    .hero-rotator .hero-slide.hs-5 { animation-delay: 20s; }
+    .hero-rotator .hero-slide.hs-6 { animation-delay: 25s; }
+    .hero-rotator .hero-slide.hs-7 { animation-delay: 30s; }
+    .hero-rotator .hero-slide.hs-8 { animation-delay: 35s; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-rotator .hero-slide:not(.hs-1) { animation: none; }
+    }
+
+    /* ── Showcase ── */
+    #showcase { padding: 96px 0; position: relative; }
+    .showcase-header { text-align: center; }
+    .showcase-header h2 {
+      font-size: 2.5rem; font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.15;
+      margin-top: 10px;
+    }
+    .showcase-header .section-desc {
+      margin-left: auto; margin-right: auto; text-align: center;
+    }
+    .phones-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: end;
+      gap: 24px; margin-top: 64px;
+    }
+    .phone-card { display: flex; flex-direction: column; align-items: center; }
+    .phone-card .hero-phone-frame { max-width: 220px; width: 100%; }
+    .phone-card.featured { transform: translateY(-20px); }
+    .phone-card.featured .hero-phone-frame {
+      max-width: 240px;
+      border-color: rgba(208,153,69,0.45);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(208,153,69,0.18), 0 0 100px rgba(208,153,69,0.14);
+    }
+    /* phone-card images now sized via aspect-ratio on .phone-screen */
+    .phone-caption { margin-top: 24px; text-align: center; max-width: 240px; }
+    .phone-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; margin-bottom: 12px;
+      border: 1px solid rgba(208,153,69,0.25);
+      background: rgba(208,153,69,0.08);
+      color: #d4b068;
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      border-radius: 999px;
+    }
+    .phone-card.featured .phone-tag {
+      background: linear-gradient(135deg, #e8b84b, #c48a2a);
+      color: #000; border-color: transparent;
+      box-shadow: 0 4px 14px rgba(208,153,69,0.35);
+    }
+    .phone-tag svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+    .phone-caption p { color: var(--muted-fg); font-size: 0.88rem; line-height: 1.55; }
+
+    /* Per-phone crossfade — same keyframes, staggered with negative delays
+       so all four phones flip themes at different times. */
+    .phone-card .phone-screen { position: relative; }
+    .phone-card .phone-back {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 2rem;
+    }
+    .phone-card .phone-front {
+      position: relative; z-index: 1;
+      animation: crossfade 12s ease-in-out infinite;
+    }
+    .phone-fade-1 { animation-delay: 0s; }
+    .phone-fade-2 { animation-delay: -3s; }
+    .phone-fade-3 { animation-delay: -6s; }
+    .phone-fade-4 { animation-delay: -9s; }
+    .phone-fade-5 { animation-delay: -1.5s; }
+    .phone-fade-6 { animation-delay: -4.5s; }
+    .phone-fade-7 { animation-delay: -7.5s; }
+    .phone-fade-8 { animation-delay: -10.5s; }
+    .phone-fade-9 { animation-delay: -2s; }
+    .phone-fade-10 { animation-delay: -5s; }
+    .phone-fade-11 { animation-delay: -8s; }
+    .phone-fade-12 { animation-delay: -11s; }
+    .phones-grid + .phones-grid { margin-top: 44px; }
+    /* Single-image phones (no light/dark pair) stay static — no crossfade to fade into. */
+    .phone-card .phone-front.phone-solo { animation: none; opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .phone-card .phone-front { animation: none; opacity: 1; }
+    }
+
+    /* Responsive: 4-across -> 2x2 -> stacked
+       4-col stays until 1149 so iPad-Pro-12.9 portrait (1024) and
+       iPad-mini landscape (1133) both drop to 2x2 instead of squeezing */
+    @media (max-width: 1149px) {
+      .phones-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; max-width: 560px; margin-left: auto; margin-right: auto; }
+      .phone-card.featured { transform: none; }
+      .phone-card.featured .hero-phone-frame { max-width: 220px; }
+    }
+    @media (max-width: 520px) {
+      .phones-grid { grid-template-columns: 1fr; max-width: 280px; gap: 36px; }
+      .showcase-header h2 { font-size: 2rem; }
+    }
+
+    /* ── Stats ── */
+    .stats {
+      padding: 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(208,153,69,0.03), transparent, rgba(208,153,69,0.03));
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat-item {
+      padding: 40px 16px; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; }
+    .stat-label {
+      font-size: 0.875rem; font-weight: 500;
+      color: var(--muted-fg); margin-top: 8px; line-height: 1.4;
+    }
+
+    /* ── AI Section ── */
+    .ai-section {
+      position: relative;
+      background-image: radial-gradient(rgba(208,153,69,0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .ai-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(208,153,69,0.06), transparent 55%);
+      pointer-events: none;
+    }
+    .ai-section::after {
+      content: ''; position: absolute; bottom: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(208,153,69,0.04), transparent 60%);
+      pointer-events: none;
+    }
+    .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 48px; }
+    .ai-features { display: flex; flex-direction: column; gap: 28px; }
+    .ai-feature { display: flex; gap: 16px; align-items: flex-start; }
+    .ai-feature h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 5px; }
+    .ai-feature p { font-size: 0.85rem; color: var(--muted-fg); line-height: 1.55; }
+
+    .ai-chat-preview {
+      background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; position: relative;
+      box-shadow: 0 16px 60px rgba(0,0,0,0.4), 0 0 40px rgba(208,153,69,0.06);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .chat-label {
+      font-size: 0.65rem; color: var(--muted-fg); text-transform: uppercase;
+      letter-spacing: 0.12em; margin-bottom: 16px; font-weight: 600;
+      opacity: 0.6;
+    }
+    .chat-bubble {
+      padding: 12px 16px; border-radius: 12px; font-size: 0.85rem;
+      line-height: 1.55; margin-bottom: 10px; max-width: 88%;
+    }
+    .chat-user {
+      background: rgba(208,153,69,0.1); border: 1px solid var(--border);
+      margin-left: auto; color: #d4b068;
+    }
+    .chat-ai {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+    }
+    .chat-ai strong { color: #d4b068; }
+
+    /* ── Exchanges ── */
+    .exchanges-pills {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 40px;
+    }
+    .exchange-pill {
+      padding: 12px 24px; background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border); border-radius: 12px;
+      font-size: 0.88rem; font-weight: 600; color: var(--fg);
+      transition: all 0.25s ease; display: inline-flex; align-items: center;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      letter-spacing: 0.01em;
+    }
+    .exchange-pill:hover { border-color: rgba(208,153,69,0.35); background: rgba(208,153,69,0.08); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(208,153,69,0.06); }
+
+    .chain-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+    .chain-tag {
+      padding: 5px 14px; background: rgba(208,153,69,0.04);
+      border: 1px solid var(--border); border-radius: 20px;
+      font-size: 0.75rem; color: var(--muted-fg); font-weight: 500;
+    }
+
+    /* ── Features ── */
+    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
+    .feature-card {
+      background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px 20px;
+      transition: all 0.3s ease;
+      position: relative;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .feature-card::before {
+      content: ''; position: absolute; inset: -1px; border-radius: 17px;
+      background: linear-gradient(135deg, rgba(208,153,69,0.25), transparent 50%, rgba(208,153,69,0.15));
+      opacity: 0; transition: opacity 0.3s; z-index: -1;
+    }
+    .feature-card:hover { border-color: rgba(208,153,69,0.3); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(208,153,69,0.08), 0 0 60px rgba(208,153,69,0.04); }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-card .icon-box { margin-bottom: 14px; }
+    .feature-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .feature-card p { font-size: 0.82rem; color: var(--muted-fg); line-height: 1.55; }
+
+    /* ── Steps ── */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+    .step { text-align: center; }
+    .step-num {
+      width: 44px; height: 44px; margin: 0 auto 16px;
+      background: linear-gradient(135deg, var(--primary), #b8860b);
+      color: var(--primary-fg); font-weight: 800; font-size: 1rem;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+    .step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .step p { font-size: 0.85rem; color: var(--muted-fg); max-width: 260px; margin: 0 auto; line-height: 1.55; }
+
+    /* ── Pricing ── */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+    .price-card {
+      background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px 24px; position: relative;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+    .price-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+    .price-card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 0 50px rgba(208,153,69,0.1), 0 0 100px rgba(208,153,69,0.04);
+      background: linear-gradient(180deg, rgba(208,153,69,0.06), rgba(255,255,255,0.02) 40%);
+      transform: scale(1.02);
+    }
+    .price-card.featured:hover { transform: scale(1.02) translateY(-4px); box-shadow: 0 0 60px rgba(208,153,69,0.15), 0 12px 40px rgba(0,0,0,0.3); }
+    .price-badge {
+      position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+      padding: 4px 14px; background: linear-gradient(135deg, var(--primary), #b8860b);
+      color: var(--primary-fg); font-size: 0.65rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em; border-radius: 20px;
+    }
+    .price-card h3 { font-size: 1.15rem; font-weight: 700; }
+    .price-card .price-sub { font-size: 0.8rem; color: var(--muted-fg); margin-top: 4px; }
+    .price-amount { font-size: 2.5rem; font-weight: 800; margin: 20px 0 2px; letter-spacing: -0.02em; }
+    .price-period { font-size: 0.8rem; color: var(--muted-fg); }
+    .price-features { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .price-features li {
+      font-size: 0.82rem; color: var(--muted-fg);
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .price-features li::before { content: '\2713'; color: var(--primary); font-weight: 700; flex-shrink: 0; }
+    .price-features li.off { color: var(--muted-fg); text-decoration: line-through; }
+    .price-features li.off::before { content: '\2715'; color: var(--muted-fg); }
+    .price-card .btn-gold, .price-card .btn-outline { width: 100%; justify-content: center; margin-top: 24px; }
+
+    /* ── FAQ ── */
+    .faq-list { max-width: 680px; margin: 40px auto 0; }
+    .faq-item { border-bottom: 1px solid var(--border); transition: background 0.2s; }
+    .faq-item:hover { background: rgba(208,153,69,0.02); }
+    .faq-q {
+      width: 100%; background: none; border: none; color: var(--fg);
+      font-size: 0.95rem; font-weight: 600; text-align: left;
+      padding: 20px 0; cursor: pointer; display: flex;
+      justify-content: space-between; align-items: center; font-family: inherit;
+    }
+    .faq-q .faq-icon { flex-shrink: 0; margin-left: 16px; color: var(--primary); font-size: 1.2rem; transition: transform 0.2s; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .faq-item.open .faq-a { max-height: 300px; }
+    .faq-a p { padding: 0 0 20px; font-size: 0.88rem; color: var(--muted-fg); line-height: 1.65; }
+
+    /* ── CTA ── */
+    .cta-section { text-align: center; position: relative; overflow: hidden; }
+    .cta-section::after {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%); width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(208,153,69,0.08), transparent 60%);
+      pointer-events: none;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%); width: 500px; height: 300px;
+      background: radial-gradient(ellipse, rgba(208,153,69,0.05), transparent 70%);
+      pointer-events: none;
+    }
+    .signup-form { display: flex; gap: 10px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+    .signup-form input {
+      padding: 12px 18px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; color: var(--fg); font-size: 0.9rem; font-family: inherit;
+      width: 300px; outline: none; transition: border-color 0.2s;
+    }
+    .signup-form input:focus { border-color: var(--primary); }
+    .signup-form input::placeholder { color: var(--muted-fg); }
+
+    /* ── Footer ── */
+    footer { border-top: 1px solid var(--border); padding: 48px 0; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+    .footer-brand p { font-size: 0.82rem; color: var(--muted-fg); margin-top: 12px; max-width: 280px; line-height: 1.55; }
+    .footer-col h4 { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted-fg); margin-bottom: 14px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 8px; }
+    .footer-col a { font-size: 0.82rem; color: var(--muted-fg); transition: color 0.2s; }
+    .footer-col a:hover { color: #d4b068; }
+    .footer-community a { display: inline-flex; align-items: center; min-width: 44px; min-height: 24px; }
+    .footer-bottom {
+      margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.72rem; color: var(--muted-fg);
+    }
+
+    /* ── Responsive ── */
+
+    /* Tablet landscape / small desktop (901px–1099px) */
+    @media (max-width: 1099px) {
+      .section-title { font-size: 2.15rem; }
+      .features-grid { grid-template-columns: repeat(3, 1fr); }
+      .ai-grid { gap: 40px; }
+      section { padding: 72px 0; }
+      .nav-links { gap: 20px; }
+      .nav-links a { font-size: 0.8rem; }
+    }
+
+    /* AI section stacks at iPad-Pro-12.9-portrait and below — 2-col was
+       too cramped at 901–1024 (chat bubbles 358px, feature card 406px) */
+    @media (max-width: 1023px) {
+      .ai-grid { grid-template-columns: 1fr; gap: 32px; }
+      .ai-chat-preview { order: -1; }
+    }
+
+    /* Tablet portrait and below (max-width: 900px) */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: absolute;
+        top: 64px; left: 0; right: 0;
+        background: rgba(1,1,0,0.95); backdrop-filter: blur(16px);
+        padding: 20px 24px; gap: 16px; border-bottom: 1px solid var(--border);
+      }
+      .nav-toggle { display: block; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      /* 2x2 stats: add horizontal divider between rows */
+      .stat-item:nth-child(1), .stat-item:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .section-title { font-size: 1.85rem; }
+      section { padding: 64px 0; }
+      .ai-smart-grid { grid-template-columns: 1fr 1fr !important; }
+    }
+
+    /* Phone-only single-col layouts — pulled out of the (max-width: 900px)
+       block so iPad portrait (768–900) keeps its own multi-col tuning */
+    @media (max-width: 767px) {
+      .hero .subtitle { font-size: 1rem; }
+      .steps { grid-template-columns: 1fr; gap: 24px; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+
+    /* iPad portrait tier (768–900): keep desktop multi-col layouts that
+       look empty stacked, but tuned to fit narrower viewport */
+    @media (min-width: 768px) and (max-width: 900px) {
+      .pricing-grid { grid-template-columns: 1fr 1fr; max-width: 640px; margin-left: auto; margin-right: auto; gap: 16px; }
+      .pricing-grid .price-card.featured { transform: none; }
+      .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 24px; }
+      .steps { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    }
+
+    /* Comparison table */
+    .cmp-tbl { width:100%; border-collapse:collapse; min-width: 720px; }
+    .cmp-tbl thead th { padding:16px 12px; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted-fg); text-align:center; border-bottom:1px solid var(--border); }
+    .cmp-tbl thead th:first-child { text-align:left; padding-left:20px; }
+    .cmp-tbl thead th.hl { color:var(--primary); background:rgba(208,153,69,0.04); }
+    .cmp-tbl tbody td { padding:13px 12px; font-size:0.84rem; text-align:center; border-bottom:1px solid rgba(255,255,255,0.03); color:var(--muted-fg); }
+    .cmp-tbl tbody td:first-child { text-align:left; padding-left:20px; font-weight:600; color:#ccc; }
+    .cmp-tbl tbody td.hl { background:rgba(208,153,69,0.03); }
+    .cmp-tbl tbody tr:last-child td { border-bottom:none; }
+    .ck { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; font-weight:700; }
+    .ck-g { background:linear-gradient(135deg,rgba(208,153,69,0.28),rgba(208,153,69,0.14)); color:#F3D36D; box-shadow:0 0 10px rgba(208,153,69,0.15); font-size:0.85rem; }
+    .ck-y { background:rgba(74,200,120,0.15); color:#4ac878; font-size:0.8rem; }
+    .ck-n { background:rgba(200,74,74,0.08); color:#c84a4a; font-size:0.68rem; }
+    .ck-p { background:rgba(255,255,255,0.04); color:var(--muted-fg); font-size:0.48rem; font-weight:700; }
+
+    /* Large phone / small tablet (max-width: 767px) */
+    @media (max-width: 767px) {
+      .hero h1 { font-size: 2.1rem; }
+      .hero { padding: 120px 0 60px; }
+      .pricing-grid { max-width: 380px; }
+      .stat-number { font-size: 1.25rem; }
+      .ai-smart-grid { grid-template-columns: 1fr !important; }
+      #ai-compare table { font-size: 0.75rem; }
+      #ai-compare th, #ai-compare td { padding: 10px 8px !important; }
+    }
+
+    /* Small phone (max-width: 480px) */
+    /* Stack signup form earlier — was lopsided 481-520 with input on
+       row 1 and button on row 2 (different widths, awkward) */
+    @media (max-width: 600px) {
+      .signup-form { flex-direction: column; align-items: center; }
+      .signup-form input { width: 100%; max-width: 360px; }
+      .signup-form button { width: 100%; max-width: 360px; justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      .features-grid { grid-template-columns: 1fr; }
+      #ai-compare table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .exchanges-pills { gap: 8px; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .hero h1 { font-size: 1.85rem; }
+      .hero { padding: 110px 0 48px; }
+      .hero-phone-frame { max-width: 220px; }
+      .container { padding: 0 16px; }
+    }
+  </style>
+  <link rel="stylesheet" href="site-polish.css?v=cd590c113884">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CryptoSage AI",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "iOS",
+  "description": "Track your crypto across exchanges and wallets. Explore possible reasons for price moves, compare AI forecasts and see how a change could affect your portfolio.",
+  "url": "https://cryptosageai.io/",
+  "author": {
+    "@type": "Organization",
+    "name": "HyperSage AI Labs LLC"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="site-accessibility.css?v=20261212a">
+<link rel="stylesheet" href="fonts.css?v=20261030a">
+<link rel="stylesheet" href="preview.css?v=20261230map">
+<script defer src="preview.js?v=20261230map"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="navbar" aria-label="Main navigation">
+  <div class="container">
+    <a href="#" class="nav-logo">
+      <img src="owl-logo-72.webp?v=37173a53649b" alt="" width="34" height="34" fetchpriority="high">
+      <span><span class="gradient-text-gold">Crypto</span><span class="gradient-text-silver">Sage</span> AI</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#ai">AI</a>
+      <a href="#exchanges">Exchanges</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://apps.apple.com/us/app/id6792761331" class="nav-cta" target="_blank" rel="noopener">Download</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="celestial-field" aria-hidden="true"><div class="celestial-halo"></div><div class="celestial-orbit orbit-one"></div><div class="celestial-orbit orbit-two"></div><div class="celestial-stars"></div><svg class="constellation" viewBox="0 0 700 700" fill="none"><path d="M90 220L230 128L412 186L568 88M230 128L318 330L524 418L628 302M318 330L168 486L284 608"/><g><circle cx="90" cy="220" r="3"/><circle cx="230" cy="128" r="4"/><circle cx="412" cy="186" r="3"/><circle cx="568" cy="88" r="3"/><circle cx="318" cy="330" r="4"/><circle cx="524" cy="418" r="3"/><circle cx="628" cy="302" r="3"/><circle cx="168" cy="486" r="3"/><circle cx="284" cy="608" r="3"/></g></svg></div>
+  <div class="container">
+    <div class="hero-layout">
+      <div class="hero-text">
+        <div class="platform-badge">Live on the App Store <span>·</span> iPhone</div>
+
+        <h1 id="hero-heading">Your crypto<br>portfolio,<br><span class="hero-gold">explained.</span></h1>
+        <p class="subtitle">Follow your watchlist, check your holdings across wallets and exchanges, and ask AI what might explain a price move.</p>
+        <div class="hero-buttons">
+          <a href="https://apps.apple.com/us/app/id6792761331" class="btn-gold" target="_blank" rel="noopener">Download on the App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="#ai" class="btn-outline">See how AI works <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero-note">Made for iPhone <span aria-hidden="true">·</span> Free to start <span aria-hidden="true">·</span> In-app purchases</p>
+      </div>
+      <div class="hero-screenshot">
+        <div class="hero-phone-wrap">
+          <div class="hero-phone-frame">
+
+            <div class="phone-screen hero-rotator" aria-label="CryptoSage app preview">
+              <img width="660" height="1434" data-title="Watchlist" src="screens/76/phone-watchlist-sm.webp" data-full="screens/76/phone-watchlist.webp" alt="Demo home screen with a one-week balance chart, Bitcoin and Ethereum watchlist and market movers." class="hero-slide hs-1" id="hero-screen-0" loading="eager" fetchpriority="high" decoding="async">
+              <img width="660" height="1434" data-title="Portfolio" src="screens/76/phone-allocation-sm.webp" data-full="screens/76/phone-allocation.webp" alt="The allocation chart breaks down a four-asset demo portfolio of Bitcoin, Ethereum, Solana and XRP." class="hero-slide hs-2" id="hero-screen-1" loading="lazy" fetchpriority="low" decoding="async" hidden>
+              <img width="660" height="1435" data-title="Heat map" data-allow-duplicate="true" src="app-heatmap-dark.webp?v=20261222b76" data-full="screens/76/app-heatmap-dark.webp" alt="The Home treemap compares 24-hour moves for Bitcoin, Ethereum and other coins." class="hero-slide hs-3" id="hero-screen-2" loading="lazy" fetchpriority="low" decoding="async" hidden>
+              <img width="660" height="1435" src="screens/76/view-sentiment-sm.webp" data-full="screens/76/view-sentiment.webp" alt="The market sentiment gauge with recent readings and a timeline." class="hero-slide hs-4" id="hero-screen-3" loading="lazy" fetchpriority="low" decoding="async" hidden>
+            </div>
+          </div>
+        </div>
+        <div class="hero-view-controls" role="group" aria-label="Choose an app screenshot" hidden><button type="button" data-slide="0" aria-pressed="true" aria-controls="hero-screen-0">Home</button><button type="button" data-slide="1" aria-pressed="false" aria-controls="hero-screen-1">Portfolio</button><button type="button" data-slide="2" aria-pressed="false" aria-controls="hero-screen-2">Heat map</button><button type="button" data-slide="3" aria-pressed="false" aria-controls="hero-screen-3">Sentiment</button></div>
+        <p class="screenshot-note">Demo holdings · Historical prices</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="showcase">
+  <div class="container">
+    <div class="showcase-header anim">
+      <span class="section-label">Inside CryptoSage</span>
+      <h2>From market moves<br><span class="gradient-text-gold">to your holdings</span></h2>
+      <p class="section-desc" style="margin:14px auto 0">Open a chart, compare markets or ask a question about the assets you follow.</p>
+    </div>
+
+    <p class="gallery-hint">Select a screenshot for a closer look. Screens show demo or illustrative data.</p>
+    <div class="phones-grid anim">
+
+      <div class="phone-card">
+        <div class="hero-phone-frame">
+          <div class="phone-screen">
+            <img width="660" height="1435" src="app-market-dark.webp?v=20261222b76" data-full="screens/76/app-market-dark.webp" alt="CryptoSage AI. The All tab lists coin prices, seven-day sparklines, daily changes and volume, with search and filter controls." class="phone-front phone-fade-1" loading="lazy">
+          </div>
+        </div>
+        <div class="phone-caption">
+          <div class="phone-tag">
+            <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-7"/></svg>
+            Live Markets
+          </div>
+          <p>Sparklines, prices, and 24-hour moves across the market.</p>
+        </div>
+      </div>
+
+
+      <div class="phone-card featured">
+        <div class="hero-phone-frame">
+          <div class="phone-screen">
+            <img width="660" height="1435" src="screens/76/view-indicators-sm.webp" data-full="screens/76/view-indicators.webp" alt="Bitcoin technicals with a consensus gauge, a summary and indicator groups." class="phone-front phone-fade-2" loading="lazy">
+          </div>
+        </div>
+        <div class="phone-caption">
+          <div class="phone-tag">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Technical Indicators
+          </div>
+          <p>See which indicators agree on a trend and which point the other way.</p>
+        </div>
+      </div>
+
+
+      <div class="phone-card">
+        <div class="hero-phone-frame">
+          <div class="phone-screen">
+            <img width="660" height="1434" data-title="Beyond Crypto" src="screens/76/phone-quotes-sm.webp" data-full="screens/76/phone-quotes.webp" alt="Stocks, gold, silver and platinum prices with trend lines, above recent large transfers." class="phone-front phone-fade-3" loading="lazy">
+          </div>
+        </div>
+        <div class="phone-caption">
+          <div class="phone-tag">
+            <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M21 12a9 9 0 1 1-9-9"/></svg>
+            Beyond Crypto
+          </div>
+          <p>Compare stocks, gold and silver alongside your crypto.</p>
+        </div>
+      </div>
+
+
+      <div class="phone-card">
+        <div class="hero-phone-frame">
+          <div class="phone-screen">
+            <img width="660" height="1435" src="screens/76/view-alttimeline-sm.webp" data-full="screens/76/view-alttimeline.webp" alt="A sentiment timeline compares the current reading with earlier market conditions." class="phone-front phone-fade-4" loading="lazy">
+          </div>
+        </div>
+        <div class="phone-caption">
+          <div class="phone-tag">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Market Sentiment
+          </div>
+          <p>Compare today’s reading with the past week at a glance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<section class="ai-section" id="ai">
+  <div class="container">
+    <div class="anim">
+      <span class="section-label">Portfolio questions</span>
+      <h2 class="section-title">What if Bitcoin<br><span class="gradient-text-gold">fell 3%?</span></h2>
+      <p class="section-desc">A 3% drop in Bitcoin and a 3% drop in Ethereum can hit your portfolio differently. The difference comes down to how much of each you hold.</p>
+    </div>
+    <div class="ai-grid">
+      <div class="ai-features anim">
+        <div class="ai-feature">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 9l-5 5-2-2-4 4"/></svg></div>
+          <div><h4>Test a price change</h4><p>When you enable portfolio sharing, ask AI how a hypothetical move in one coin could change your total balance.</p></div>
+        </div>
+        <div class="ai-feature">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></div>
+          <div><h4>Understand gains and losses</h4><p>Compare each holding’s current value with its recorded cost to see your gain or loss.</p></div>
+        </div>
+        <div class="ai-feature">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534A1.914 1.914 0 0 0 3.891 20h16.218a1.914 1.914 0 0 0 1.634-2.875L13.637 3.591a1.914 1.914 0 0 0-3.274 0z"/><path d="M12 16h.01"/></svg></div>
+          <div><h4>Look beyond one coin</h4><p>Ask which of your holdings tend to move together and how much of your portfolio they represent.</p></div>
+        </div>
+        <div class="ai-feature">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div><h4>Choose what you share</h4><p>Portfolio sharing is off by default. You can use AI for market questions without sharing your holdings. Change your choice in Settings → Privacy &amp; Analytics.</p></div>
+        </div>
+      </div>
+      <div class="ai-chat-preview anim">
+        <div class="chat-label">Illustrative conversation · sample holdings</div>
+        <div class="chat-bubble chat-user">What if Bitcoin fell 3% and my other coins stayed flat?</div>
+
+        <div class="chat-bubble chat-ai">You hold <strong>$54,400</strong> in Bitcoin. A 3% drop would take <strong>$1,632</strong> off your $81,640 portfolio, or about 2%.</div>
+        <div class="chat-bubble chat-user">What if Ethereum fell 3% instead?</div>
+        <div class="chat-bubble chat-ai">Ethereum makes up <strong>20.6%</strong> of your portfolio. The same drop in Ethereum alone would reduce your total by about <strong>0.6%</strong>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<style>
+  #ai-chat .chat-grid { display:grid; grid-template-columns: 1.05fr 1fr; gap:56px; align-items:center; margin-top:52px; }
+  #ai-chat .chat-phones { display:flex; gap:18px; justify-content:center; }
+  #ai-chat .chat-phones .phone-card { width:100%; max-width:210px; }
+  #ai-chat .chat-phones .phone-card:nth-child(2) { transform: translateY(28px); }
+  #ai-chat .chat-features { display:flex; flex-direction:column; gap:14px; }
+  @media (max-width: 900px) {
+    #ai-chat .chat-grid { grid-template-columns: 1fr; gap:44px; }
+    #ai-chat .chat-phones .phone-card:nth-child(2) { transform:none; }
+  }
+  @media (max-width: 520px) {
+    #ai-chat .chat-phones { flex-direction: column; align-items: center; gap: 32px; }
+    #ai-chat .chat-phones .phone-card { max-width: 240px; }
+  }
+</style>
+<section id="ai-chat" style="padding:96px 0;">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">AI Chat</span>
+      <h2 class="section-title">Set an alert<br><span class="gradient-text-gold">in your own words</span></h2>
+      <p class="section-desc" style="margin:14px auto 0">Ask for a Bitcoin price alert, then check the target and direction before you confirm.</p>
+    </div>
+    <div class="chat-grid">
+      <div class="chat-phones anim">
+        <div class="phone-card">
+          <div class="hero-phone-frame">
+            <div class="phone-screen">
+
+              <img width="660" height="1434" data-title="Draft an alert" src="screens/76/phone-draft-sm.webp" data-full="screens/76/phone-draft.webp" alt="An unsent message in AI Chat asks for a notification if Bitcoin drops below $45,000." class="phone-front phone-solo" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="phone-card">
+          <div class="hero-phone-frame">
+            <div class="phone-screen">
+
+              <img width="660" height="1434" data-title="Check the target" src="screens/76/phone-below-sm.webp" data-full="screens/76/phone-below.webp" alt="A separate alert draft for BTCUSDT with 45000 as the target and Below selected." class="phone-front phone-solo" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-features anim">
+        <div class="feature-card" style="padding:22px;">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <h3 style="color:#F3D36D;">Set a threshold</h3>
+          <p>“Let me know if Bitcoin drops below $45,000.” The two screens show an unsent request and the same threshold entered in a separate alert draft.</p>
+        </div>
+        <div class="feature-card" style="padding:22px;">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></div>
+          <h3 style="color:#F3D36D;">Compare holdings</h3>
+          <p>With sharing on, ask how two holdings compare as a percentage of your portfolio.</p>
+        </div>
+        <div class="feature-card" style="padding:22px;">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 8h8"/><path d="M8 11h5"/></svg></div>
+          <h3 style="color:#F3D36D;">Research a price move</h3>
+          <p>Ask what changed in the past day. Check the price chart and recent headlines behind the answer.</p>
+        </div>
+        <div class="feature-card" style="padding:22px;">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+          <h3 style="color:#F3D36D;">Check the alert</h3>
+          <p>Review the coin, whether the price is rising or falling, and the threshold before you save it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="ai-compare" style="padding-top:48px; padding-bottom:96px;">
+  <div class="container">
+
+    <div style="text-align:center" class="anim">
+      <span class="section-label">Market research</span>
+      <h2 class="section-title">What goes into<br><span class="gradient-text-gold">an AI answer?</span></h2>
+      <p class="section-desc" style="margin:14px auto 0">Why did a coin jump while the rest of the market barely moved? CryptoSage checks trading volume, market sentiment and related headlines for possible explanations.</p>
+    </div>
+
+
+    <style>
+      #ai-compare .ctx-flow { max-width:620px; margin:44px auto 0; text-align:center; }
+      #ai-compare .ctx-sources { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+      #ai-compare .ctx-chip {
+        display:inline-flex; align-items:center; justify-content:center; gap:7px;
+        padding:9px 14px; border:1px solid rgba(208,153,69,0.25);
+        background:rgba(208,153,69,0.08); border-radius:999px;
+        font-size:0.78rem; font-weight:600; color:#d4b068; white-space:nowrap;
+      }
+      #ai-compare .ctx-chip svg { width:14px; height:14px; flex-shrink:0; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+      #ai-compare .ctx-fan { display:block; width:100%; height:56px; }
+      #ai-compare .ctx-fan path { fill:none; stroke:rgba(208,153,69,0.5); stroke-width:1.25; stroke-dasharray:3 5; stroke-linecap:round; }
+      #ai-compare .ctx-fan-2 { display:none; }
+      #ai-compare .ctx-core {
+        position:relative; display:inline-flex; align-items:center; gap:11px;
+        padding:8px 20px 8px 8px; border:1px solid rgba(208,153,69,0.35);
+        background:linear-gradient(180deg, rgba(208,153,69,0.10), rgba(255,255,255,0.02));
+        border-radius:999px; box-shadow:0 0 44px rgba(208,153,69,0.10); max-width:100%;
+      }
+      #ai-compare .ctx-core::before {
+        content:''; position:absolute; inset:-16px; border-radius:999px; z-index:-1;
+        background:radial-gradient(ellipse, rgba(208,153,69,0.18), transparent 70%);
+        pointer-events:none;
+      }
+      #ai-compare .ctx-dot {
+        width:34px; height:34px; flex-shrink:0; border-radius:50%;
+        display:inline-flex; align-items:center; justify-content:center;
+        background:linear-gradient(135deg,#e8b84b,#c48a2a); color:#000;
+      }
+      #ai-compare .ctx-dot svg { width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+      #ai-compare .ctx-core-label { font-size:0.95rem; font-weight:700; letter-spacing:-0.01em; }
+      #ai-compare .ctx-drop { display:block; margin:12px auto; width:14px; height:30px; }
+      #ai-compare .ctx-drop path { fill:none; stroke:rgba(208,153,69,0.5); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+      #ai-compare .ctx-out {
+        display:inline-block; padding:8px 18px; border:1px solid var(--border);
+        background:rgba(255,255,255,0.02); border-radius:999px;
+        font-size:0.82rem; color:var(--muted-fg);
+      }
+      /* Narrow: chips go 2x2, so the 4-ray fan swaps for the 2-ray one that
+         lines up with the two columns. */
+      @media (max-width: 639px) {
+        #ai-compare .ctx-sources { grid-template-columns:repeat(2,1fr); }
+        #ai-compare .ctx-fan-4 { display:none; }
+        #ai-compare .ctx-fan-2 { display:block; }
+        #ai-compare .ctx-chip { font-size:0.74rem; padding:8px 11px; }
+      }
+      /* Static frame is complete on its own — the dashes only drift. */
+      @media (prefers-reduced-motion: no-preference) {
+        #ai-compare .ctx-fan path { animation:ctx-drift 2.4s linear infinite; }
+        #ai-compare .ctx-fan path:nth-child(2) { animation-delay:-0.6s; }
+        #ai-compare .ctx-fan path:nth-child(3) { animation-delay:-1.2s; }
+        #ai-compare .ctx-fan path:nth-child(4) { animation-delay:-1.8s; }
+        #ai-compare .ctx-core::before { animation:ctx-breathe 5s ease-in-out infinite; }
+        @keyframes ctx-drift { to { stroke-dashoffset:-16; } }
+        @keyframes ctx-breathe { 0%,100% { opacity:0.55; } 50% { opacity:1; } }
+      }
+    </style>
+    <figure class="ctx-flow anim" aria-hidden="true">
+      <div class="ctx-sources">
+        <span class="ctx-chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>News headlines</span>
+        <span class="ctx-chip"><svg viewBox="0 0 24 24"><path d="M12 3c-1.2 0-2.4.6-3 1.5A3.5 3.5 0 0 0 5 8c0 6 7 13 7 13s7-7 7-13a3.5 3.5 0 0 0-4-3.5C14.4 3.6 13.2 3 12 3z"/></svg>On-chain whales</span>
+        <span class="ctx-chip"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12l6-6"/></svg>Sentiment</span>
+        <span class="ctx-chip"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 12l4-5 4 3 5-6"/></svg>Technicals</span>
+      </div>
+      <svg class="ctx-fan ctx-fan-4" viewBox="0 0 100 40" preserveAspectRatio="none" focusable="false">
+        <path vector-effect="non-scaling-stroke" d="M12.5 0Q12.5 26 50 40"/>
+        <path vector-effect="non-scaling-stroke" d="M37.5 0Q37.5 30 50 40"/>
+        <path vector-effect="non-scaling-stroke" d="M62.5 0Q62.5 30 50 40"/>
+        <path vector-effect="non-scaling-stroke" d="M87.5 0Q87.5 26 50 40"/>
+      </svg>
+      <svg class="ctx-fan ctx-fan-2" viewBox="0 0 100 40" preserveAspectRatio="none" focusable="false">
+        <path vector-effect="non-scaling-stroke" d="M25 0Q25 28 50 40"/>
+        <path vector-effect="non-scaling-stroke" d="M75 0Q75 28 50 40"/>
+      </svg>
+      <div class="ctx-core">
+        <span class="ctx-dot"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+        <span class="ctx-core-label"><span class="gradient-text-gold">Crypto</span><span class="gradient-text-silver">Sage</span> AI</span>
+      </div>
+      <svg class="ctx-drop" viewBox="0 0 14 30" focusable="false"><path d="M7 0v22"/><path d="M2 18l5 6 5-6"/></svg>
+      <figcaption class="ctx-out">market context for your questions</figcaption>
+    </figure>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:40px;" class="anim ai-smart-grid">
+      <div class="feature-card" style="padding:22px;">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3 style="color:#F3D36D;">News Context</h3>
+        <p>Available headlines from the app's news feed can inform AI answers. Open articles in News to read the source.</p>
+      </div>
+      <div class="feature-card" style="padding:22px;">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 12l4-5 4 3 5-6"/></svg></div>
+        <h3 style="color:#F3D36D;">Technical Analysis</h3>
+        <p>Explore RSI, MACD, Bollinger Bands, and other indicators alongside price action.</p>
+      </div>
+      <div class="feature-card" style="padding:22px;">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 3c-1.2 0-2.4.6-3 1.5A3.5 3.5 0 0 0 5 8c0 6 7 13 7 13s7-7 7-13a3.5 3.5 0 0 0-4-3.5C14.4 3.6 13.2 3 12 3z"/></svg></div>
+        <h3 style="color:#F3D36D;">Whale Tracking</h3>
+        <p>Look for changes in the amount held by large wallets alongside changes in price.</p>
+      </div>
+      <div class="feature-card" style="padding:22px;">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3 style="color:#F3D36D;">Fear &amp; Greed Sentiment</h3>
+        <p>Compare a coin’s price movement with the broader market mood.</p>
+      </div>
+      <div class="feature-card" style="padding:22px;">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+        <h3 style="color:#F3D36D;">Strategy Scoring</h3>
+        <p>Ask which assumptions a strategy depends on and where it might fall short. Scores are estimates.</p>
+      </div>
+      <div class="feature-card" style="padding:22px;">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+        <h3 style="color:#F3D36D;">Portfolio &amp; Market Insights</h3>
+        <p>Find AI summaries on Home and coin pages. Portfolio insights use your holdings only when you enable sharing.</p>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<style>
+  #predictions .predict-grid { display:grid; grid-template-columns: 1.05fr 1fr; gap:56px; align-items:center; margin-top:52px; }
+  #predictions .predict-phones { display:flex; gap:18px; justify-content:center; }
+  #predictions .predict-phones .phone-card { width:100%; max-width:210px; }
+  #predictions .predict-phones .phone-card:nth-child(2) { transform: translateY(28px); }
+  #predictions .predict-features { display:flex; flex-direction:column; gap:14px; }
+  @media (max-width: 900px) {
+    #predictions .predict-grid { grid-template-columns: 1fr; gap:44px; }
+    #predictions .predict-phones .phone-card:nth-child(2) { transform:none; }
+  }
+</style>
+<section id="predictions" style="padding:96px 0;">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">AI Price Predictions</span>
+      <h2 class="section-title">What’s behind<br><span class="gradient-text-gold">a price forecast?</span></h2>
+      <p class="section-desc" style="margin:14px auto 0">Select a coin and a timeframe on Home. Start with a day, or switch to a longer view. Forecasts are estimates and can be wrong.</p>
+    </div>
+    <div class="predict-grid">
+      <div class="predict-phones anim">
+        <div class="phone-card">
+          <div class="hero-phone-frame">
+            <div class="phone-screen">
+
+              <img width="660" height="1434" data-title="Choose a coin" src="screens/76/phone-pick-sm.webp" data-full="screens/76/phone-pick.webp" alt="The prediction picker shows popular coins, top gainers and a searchable market list with Bitcoin selected." class="phone-front phone-solo" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="phone-card">
+          <div class="hero-phone-frame">
+            <div class="phone-screen">
+
+              <img width="660" height="1434" data-title="Choose a timeframe" src="screens/76/phone-period-sm.webp" data-full="screens/76/phone-period.webp" alt="Bitcoin forecast periods from one hour to 30 days, with 24 hours selected." class="phone-front phone-solo" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="predict-features anim">
+        <div class="feature-card" style="padding:22px;">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v3"/><path d="M12 12l4-2"/></svg></div>
+          <h3 style="color:#F3D36D;">Price Targets &amp; Ranges</h3>
+          <p>Compare the model’s target with its low and high estimates over the same period.</p>
+        </div>
+        <div class="feature-card" style="padding:22px;">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3 style="color:#F3D36D;">Six Timeframes</h3>
+          <p>Choose one hour, four hours, 12 hours, a day, a week or 30 days to see how the outlook changes.</p>
+        </div>
+        <div class="feature-card" style="padding:22px;">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 12l6-4"/></svg></div>
+          <h3 style="color:#F3D36D;">Confidence Scoring</h3>
+          <p>The 0–100 score reflects the strength of the signals. It can’t tell you the odds of hitting the target.</p>
+        </div>
+        <div class="feature-card" style="padding:22px;">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 13l3-3 3 3 4-6"/></svg></div>
+          <h3 style="color:#F3D36D;">Multi-Signal Analysis</h3>
+          <p>See how price trends, large transfers and market sentiment shape the estimate.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<style>
+  #sentiment .senti-phones { display:grid; grid-template-columns: repeat(3, 1fr); gap:24px; margin-top:56px; max-width:820px; margin-left:auto; margin-right:auto; }
+  #sentiment .senti-phones .phone-card { width:100%; }
+  #sentiment .senti-phones .phone-card:nth-child(2) { transform: translateY(24px); }
+  #sentiment .senti-features { display:grid; grid-template-columns: repeat(4, 1fr); gap:14px; margin-top:64px; }
+  @media (max-width: 1023px) {
+    #sentiment .senti-features { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 900px) {
+    #sentiment .senti-phones { grid-template-columns: 1fr; max-width:260px; gap:36px; }
+    #sentiment .senti-phones .phone-card:nth-child(2) { transform:none; }
+  }
+  @media (max-width: 520px) {
+    #sentiment .senti-features { grid-template-columns: 1fr; }
+  }
+</style>
+<section id="sentiment" style="padding:96px 0;">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">Market Sentiment</span>
+      <h2 class="section-title">How does the market<br><span class="gradient-text-gold">feel today?</span></h2>
+      <p class="section-desc" style="margin:14px auto 0">Compare Fear &amp; Greed readings with trading volume and positioning. Ask AI why the signals might disagree.</p>
+    </div>
+    <div class="senti-phones anim">
+      <div class="phone-card">
+        <div class="hero-phone-frame">
+          <div class="phone-screen">
+            <img width="660" height="1435" src="app-sentiment-sources-dark.webp?v=20261222b76" data-full="screens/76/app-sentiment-sources-dark.webp" alt="CryptoSage AI. Home shows a Fear and Greed gauge, market breadth, Bitcoin’s daily change, volatility and a link to the full analysis." class="phone-front phone-fade-2" loading="lazy">
+          </div>
+        </div>
+        <div class="phone-caption">
+          <div class="phone-tag">Market Mood</div>
+          <p>Check market breadth, Bitcoin’s 24-hour move and volatility alongside the gauge.</p>
+        </div>
+      </div>
+      <div class="phone-card">
+        <div class="hero-phone-frame">
+          <div class="phone-screen">
+            <img width="660" height="1435" src="app-sentiment-detail-dark.webp?v=20261222b76" data-full="screens/76/app-sentiment-detail-dark.webp" alt="CryptoSage AI. The alternative.me gauge reads 12, in the Extreme Fear range. The timeline compares previous readings." class="phone-front phone-fade-7" loading="lazy">
+          </div>
+        </div>
+        <div class="phone-caption">
+          <div class="phone-tag">Full Analysis</div>
+          <p>Switch to alternative.me to compare its reading with yesterday, last week and last month.</p>
+        </div>
+      </div>
+      <div class="phone-card">
+        <div class="hero-phone-frame">
+          <div class="phone-screen">
+
+            <img width="660" height="1435" src="app-sentiment-deriv-dark.webp?v=20261222b76" data-full="screens/76/app-sentiment-deriv-dark.webp" alt="CryptoSage AI. The same alternative.me reading of 12 above a table of funding rates, long-to-short ratios and open interest in six markets." class="phone-front phone-fade-12" loading="lazy">
+          </div>
+        </div>
+        <div class="phone-caption">
+          <div class="phone-tag">Positioning</div>
+          <p>Compare funding rates with the balance of long and short positions.</p>
+        </div>
+      </div>
+    </div>
+    <div class="senti-features anim">
+      <div class="feature-card" style="padding:22px;">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></div>
+        <h3 style="color:#F3D36D;">Aggregated Sources</h3>
+        <p>Explore available readings from alternative.me, CoinMarketCap, Coinglass and Unusual Whales.</p>
+      </div>
+      <div class="feature-card" style="padding:22px;">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12l7-7"/><path d="M16 2h6v6"/></svg></div>
+        <h3 style="color:#F3D36D;">AI summary</h3>
+        <p>Get a plain-language explanation of which signals moved the score.</p>
+      </div>
+      <div class="feature-card" style="padding:22px;">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 13l3-3 3 3 4-6"/></svg></div>
+        <h3 style="color:#F3D36D;">Sentiment Timeline</h3>
+        <p>Compare today’s reading with yesterday, last week and a month ago.</p>
+      </div>
+      <div class="feature-card" style="padding:22px;">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+        <h3 style="color:#F3D36D;">Derivatives Positioning</h3>
+        <p>Check funding rates, open interest and long and short positions for Bitcoin, Ethereum and other assets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<style>
+  #technicals .ta-phones { display:grid; grid-template-columns: repeat(3, 1fr); gap:24px; margin-top:56px; max-width:820px; margin-left:auto; margin-right:auto; }
+  #technicals .ta-phones .phone-card { width:100%; }
+  #technicals .ta-phones .phone-card:nth-child(2) { transform: translateY(24px); }
+  #technicals .ta-features { display:grid; grid-template-columns: repeat(4, 1fr); gap:14px; margin-top:64px; }
+  @media (max-width: 1023px) {
+    #technicals .ta-features { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 900px) {
+    #technicals .ta-phones { grid-template-columns: 1fr; max-width:260px; gap:36px; }
+    #technicals .ta-phones .phone-card:nth-child(2) { transform:none; }
+  }
+  @media (max-width: 520px) {
+    #technicals .ta-features { grid-template-columns: 1fr; }
+  }
+</style>
+<section id="technicals" style="padding:96px 0;">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">Advanced Technical Analysis</span>
+      <h2 class="section-title">Charts that go<br><span class="gradient-text-gold">deeper than price</span></h2>
+      <p class="section-desc" style="margin:14px auto 0">Add one of 12 indicators to a price chart, compare signals across timeframes or open the same view in TradingView.</p>
+    </div>
+    <div class="ta-phones anim">
+      <div class="phone-card">
+        <div class="hero-phone-frame">
+          <div class="phone-screen">
+
+            <img width="660" height="1434" data-title="Native Chart" src="screens/76/phone-candles-sm.webp" data-full="screens/76/phone-candles.webp" alt="Bitcoin candlesticks with volume, a 20-period moving average and RSI on the native chart." class="phone-front phone-fade-1" loading="lazy">
+          </div>
+        </div>
+        <div class="phone-caption">
+          <div class="phone-tag">Native Chart</div>
+          <p>Check trading volume and add indicators right on the chart.</p>
+        </div>
+      </div>
+      <div class="phone-card">
+        <div class="hero-phone-frame">
+          <div class="phone-screen">
+            <img width="660" height="1435" src="app-ta-technicals-dark.webp?v=20261222b76" data-full="screens/76/app-ta-technicals-dark.webp" alt="CryptoSage AI. Bitcoin Technicals on the one-day interval, showing the aggregate gauge and separate moving average and oscillator readings." class="phone-front phone-fade-6" loading="lazy">
+          </div>
+        </div>
+        <div class="phone-caption">
+          <div class="phone-tag">Consensus Gauge</div>
+          <p>See where moving averages and momentum indicators agree or diverge.</p>
+        </div>
+      </div>
+      <div class="phone-card">
+        <div class="hero-phone-frame">
+          <div class="phone-screen">
+            <img width="660" height="1434" data-title="TradingView" src="screens/76/phone-tradingview-sm.webp" data-full="screens/76/phone-tradingview.webp" alt="Bitcoin on TradingView with daily candlesticks and the CryptoSage overview below." class="phone-front phone-fade-11" loading="lazy">
+          </div>
+        </div>
+        <div class="phone-caption">
+          <div class="phone-tag">TradingView</div>
+          <p>Switch to daily candles for a longer view of Bitcoin’s price.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ta-features anim">
+      <div class="feature-card" style="padding:22px;">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 12l4-5 4 3 5-6"/></svg></div>
+        <h3 style="color:#F3D36D;">12 Pro Indicators</h3>
+        <p>RSI, MACD, Bollinger Bands, SMA, EMA, Stochastic, VWAP, Ichimoku, ATR, OBV, MFI and volume &mdash; overlay or pane, your call.</p>
+      </div>
+      <div class="feature-card" style="padding:22px;">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12l5-3"/></svg></div>
+        <h3 style="color:#F3D36D;">Buy/Sell Consensus</h3>
+        <p>Moving averages and oscillators scored separately, then combined &mdash; across 1H, 4H, 1D, 1W and 1M timeframes.</p>
+      </div>
+      <div class="feature-card" style="padding:22px;">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 4-6"/></svg></div>
+        <h3 style="color:#F3D36D;">TradingView Built In</h3>
+        <p>Switch to TradingView candlesticks and keep your selected indicators.</p>
+      </div>
+      <div class="feature-card" style="padding:22px;">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg></div>
+        <h3 style="color:#F3D36D;">Custom settings</h3>
+        <p>Adjust periods and bands for a closer look, or go back to the presets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<style>
+  #news .news-grid { display:grid; grid-template-columns: 1fr 1.05fr; gap:56px; align-items:center; margin-top:52px; }
+  #news .news-phones { display:flex; gap:18px; justify-content:center; }
+  #news .news-phones .phone-card { width:100%; max-width:210px; }
+  #news .news-phones .phone-card:nth-child(2) { transform: translateY(28px); }
+  #news .news-features { display:flex; flex-direction:column; gap:14px; }
+  @media (max-width: 900px) {
+    #news .news-grid { grid-template-columns: 1fr; gap:44px; }
+    #news .news-phones .phone-card:nth-child(2) { transform:none; }
+    #news .news-phones { order:-1; }
+  }
+  @media (max-width: 520px) {
+    #news .news-phones { flex-direction: column; align-items: center; gap: 32px; }
+    #news .news-phones .phone-card { max-width: 240px; }
+  }
+</style>
+<section id="news" style="padding:96px 0;">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">Crypto News</span>
+      <h2 class="section-title">Find the news<br><span class="gradient-text-gold">behind a price move</span></h2>
+      <p class="section-desc" style="margin:14px auto 0">Read coverage from CoinDesk, Cointelegraph, Decrypt and The Defiant. Filter by coin or topic to follow a story.</p>
+    </div>
+    <div class="news-grid">
+      <div class="news-features anim">
+        <div class="feature-card" style="padding:22px;">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg></div>
+          <h3 style="color:#F3D36D;">Aggregated &amp; Ranked</h3>
+          <p>Catch up on the top stories from multiple outlets in one feed with duplicates removed.</p>
+        </div>
+        <div class="feature-card" style="padding:22px;">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg></div>
+          <h3 style="color:#F3D36D;">Filter by coin or topic</h3>
+          <p>Follow Bitcoin or Solana, or explore topics such as DeFi and the wider economy.</p>
+        </div>
+        <div class="feature-card" style="padding:22px;">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3 style="color:#F3D36D;">Built-In Reader</h3>
+          <p>Open a story in the app, then return to the market where you left off.</p>
+        </div>
+        <div class="feature-card" style="padding:22px;">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <h3 style="color:#F3D36D;">Ask about a headline</h3>
+          <p>Ask “What happened with Solana today?” AI can draw on available headlines. Open News to read the original articles.</p>
+        </div>
+      </div>
+      <div class="news-phones anim">
+        <div class="phone-card">
+          <div class="hero-phone-frame">
+            <div class="phone-screen">
+              <img width="660" height="1435" data-title="Market headlines" src="app-news-dark.webp?v=20261222b76" data-full="screens/76/app-news-dark.webp" alt="CryptoSage AI. Crypto News with All selected, articles from several publishers and controls to filter by coin or topic." class="phone-front phone-fade-4" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="phone-card">
+          <div class="hero-phone-frame">
+            <div class="phone-screen">
+              <img width="660" height="1435" data-title="Bitcoin headlines" src="app-news-bitcoin-dark.webp?v=20261222b76" data-full="screens/76/app-news-bitcoin-dark.webp" alt="CryptoSage AI. The Bitcoin filter is selected in Crypto News. Each article shows its source and when it was posted." class="phone-front phone-fade-9" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<style>
+  #heatmaps .heat-phones { display:grid; grid-template-columns: repeat(3, 1fr); gap:24px; margin-top:56px; max-width:820px; margin-left:auto; margin-right:auto; }
+  #heatmaps .heat-phones .phone-card { width:100%; }
+  #heatmaps .heat-phones .phone-card:nth-child(2) { transform: translateY(24px); }
+  #heatmaps .heat-meta { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin-top:64px; max-width:900px; margin-left:auto; margin-right:auto; }
+  @media (max-width: 900px) {
+    #heatmaps .heat-phones { grid-template-columns: 1fr; max-width:260px; gap:36px; }
+    #heatmaps .heat-phones .phone-card:nth-child(2) { transform:none; }
+    #heatmaps .heat-meta { grid-template-columns: 1fr; max-width:420px; }
+  }
+</style>
+<section id="heatmaps" style="padding:96px 0;">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">Market Heat Maps</span>
+      <h2 class="section-title">See which coins<br><span class="gradient-text-gold">moved the most</span></h2>
+      <p class="section-desc" style="margin:14px auto 0">Compare price changes over an hour, a day or a week. Switch views to see how the same market looks when each coin gets equal space.</p>
+    </div>
+    <div class="heat-phones anim">
+      <div class="phone-card">
+        <div class="hero-phone-frame">
+          <div class="phone-screen">
+            <img width="660" height="1435" data-allow-duplicate="true" src="app-heatmap-dark.webp?v=20261222b76" data-full="screens/76/app-heatmap-dark.webp" alt="CryptoSage AI. A 24-hour treemap on Home with larger areas for Bitcoin and Ethereum and smaller tiles for other coins." class="phone-front phone-fade-5" loading="lazy">
+          </div>
+        </div>
+        <div class="phone-caption">
+          <div class="phone-tag">Treemap</div>
+          <p>Larger tiles represent larger market caps.</p>
+        </div>
+      </div>
+      <div class="phone-card">
+        <div class="hero-phone-frame">
+          <div class="phone-screen">
+            <img width="660" height="1435" src="app-heatmap-grid-dark.webp?v=20261222b76" data-full="screens/76/app-heatmap-grid-dark.webp" alt="CryptoSage AI. The grid view of the 24-hour heat map, with equal-size tiles for individual coins and their percentage changes." class="phone-front phone-fade-10" loading="lazy">
+          </div>
+        </div>
+        <div class="phone-caption">
+          <div class="phone-tag">Grid</div>
+          <p>Give each coin the same space to spot moves in smaller assets.</p>
+        </div>
+      </div>
+      <div class="phone-card">
+        <div class="hero-phone-frame">
+          <div class="phone-screen">
+
+            <img width="660" height="1435" src="app-heatmap-bar-dark.webp?v=20261222b76" data-full="screens/76/app-heatmap-bar-dark.webp" alt="CryptoSage AI. Vertical bars on the 24-hour heat map compare coin price moves by color." class="phone-front phone-fade-2" loading="lazy">
+          </div>
+        </div>
+        <div class="phone-caption">
+          <div class="phone-tag">Bars</div>
+          <p>Compare gains and losses by color, one bar per coin.</p>
+        </div>
+      </div>
+    </div>
+    <div class="heat-meta anim">
+      <div class="feature-card" style="padding:20px;">
+        <h3 style="color:#F3D36D; font-size:0.92rem; margin-bottom:6px;">Three Timeframes</h3>
+        <p>Switch between one hour, 24 hours and seven days to see whether a move has lasted.</p>
+      </div>
+      <div class="feature-card" style="padding:20px;">
+        <h3 style="color:#F3D36D; font-size:0.92rem; margin-bottom:6px;">Customize your view</h3>
+        <p>Size tiles by volume, hide stablecoins or compare performance against Bitcoin.</p>
+      </div>
+      <div class="feature-card" style="padding:20px;">
+        <h3 style="color:#F3D36D; font-size:0.92rem; margin-bottom:6px;">Open a coin</h3>
+        <p>Tap a tile to see its chart, indicators and latest headlines.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<style>
+  :is(#coin-alerts, #exchanges) .duo-grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:40px; margin-top:52px; max-width:760px; margin-left:auto; margin-right:auto; }
+  :is(#coin-alerts, #exchanges) .duo-item { display:flex; flex-direction:column; align-items:center; text-align:center; }
+  :is(#coin-alerts, #exchanges) .duo-item .phone-card { max-width:230px; width:100%; }
+  :is(#coin-alerts, #exchanges) .duo-item h3 { font-size:1.05rem; font-weight:700; margin-top:22px; }
+  :is(#coin-alerts, #exchanges) .duo-item p { font-size:0.88rem; color:var(--muted-fg); line-height:1.55; margin-top:6px; max-width:300px; }
+  @media (max-width: 600px) {
+    :is(#coin-alerts, #exchanges) .duo-grid { grid-template-columns: 1fr; gap:44px; }
+  }
+</style>
+<section id="coin-alerts" style="padding:96px 0;">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">Research &amp; React</span>
+      <h2 class="section-title">Pick a coin.<br><span class="gradient-text-gold">Set your alert.</span></h2>
+      <p class="section-desc" style="margin:14px auto 0">Track a price you care about without keeping the chart open.</p>
+    </div>
+    <div class="duo-grid anim">
+      <div class="duo-item">
+        <div class="phone-card">
+          <div class="hero-phone-frame">
+            <div class="phone-screen">
+              <img width="660" height="1435" data-title="Bitcoin details" src="app-coin-dark.webp?v=20261222b76" data-full="screens/76/app-coin-dark.webp" alt="CryptoSage AI. Bitcoin’s one-day price chart, trading volume and local summary above a trading signal." class="phone-front phone-fade-6" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <h3>Coin Pages</h3>
+        <p>Check the chart, key price levels, market data and headlines in one place.</p>
+      </div>
+      <div class="duo-item">
+        <div class="phone-card">
+          <div class="hero-phone-frame">
+            <div class="phone-screen">
+              <img width="660" height="1435" data-title="Choose a target" src="app-alerts-dark.webp?v=20261222b76" data-full="screens/76/app-alerts-dark.webp" alt="CryptoSage AI. New Alert for BTCUSDT with a standard price target, percentage shortcuts and Above or Below controls." class="phone-front phone-fade-11" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <h3>Smart Alerts</h3>
+        <p>Set a target above or below the current price. Version 1.4.0 shows more decimal places for tiny prices. Pro adds alerts for volume, percentage changes and RSI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<section id="exchanges">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">Connect</span>
+      <h2 class="section-title">Your Exchanges, <span class="gradient-text-gold">One Dashboard</span></h2>
+
+      <p class="section-desc" style="margin:14px auto 0">Connect supported exchanges with read-only API keys or track a public wallet address. Exchange keys stay in your iPhone’s Keychain.</p>
+    </div>
+    <div class="duo-grid anim">
+      <div class="duo-item">
+        <div class="phone-card">
+          <div class="hero-phone-frame">
+            <div class="phone-screen">
+              <img width="660" height="1435" data-title="Add a portfolio" src="app-setup-dark.webp?v=20261222b76" data-full="screens/76/app-setup-dark.webp" alt="CryptoSage AI. The portfolio setup screen offers Connect Exchange, Add Transaction and Import CSV." class="phone-front phone-solo" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <h3>Start your portfolio</h3>
+        <p>Connect an exchange, enter a transaction or import a CSV. Review possible duplicates before saving.</p>
+      </div>
+      <div class="duo-item">
+        <div class="phone-card">
+          <div class="hero-phone-frame">
+            <div class="phone-screen">
+              <img width="660" height="1435" data-title="Choose a connection" src="app-connections-dark.webp?v=20261222b76" data-full="screens/76/app-connections-dark.webp" alt="CryptoSage AI. Connections lists supported exchanges and wallets, shortcuts to Coinbase, Binance and Kraken, and a button to track commodities." class="phone-front phone-solo" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <h3>Review access</h3>
+        <p>Choose an exchange or wallet. You can check a saved key’s permissions later in Portfolio or Settings.</p>
+      </div>
+    </div>
+    <div class="exchanges-pills anim">
+      <span class="exchange-pill">Coinbase</span>
+      <span class="exchange-pill">Binance</span>
+      <span class="exchange-pill">Kraken</span>
+      <span class="exchange-pill">KuCoin</span>
+      <span class="exchange-pill">Bybit</span>
+      <span class="exchange-pill">OKX</span>
+      <span class="exchange-pill">Gemini</span>
+      <span class="exchange-pill">Gate.io</span>
+      <span class="exchange-pill">Bitget</span>
+      <span class="exchange-pill">Crypto.com</span>
+      <span class="exchange-pill" style="color:var(--muted-fg);border-style:dashed">+ More</span>
+    </div>
+    <div style="text-align:center;margin-top:32px" class="anim">
+      <p style="font-weight:600;font-size:0.9rem;color:var(--fg);margin-bottom:12px">Plus wallet tracking across major chains</p>
+      <div class="chain-tags">
+        <span class="chain-tag">Ethereum</span><span class="chain-tag">Bitcoin</span>
+        <span class="chain-tag">Solana</span><span class="chain-tag">Polygon</span>
+        <span class="chain-tag">Arbitrum</span><span class="chain-tag">Base</span>
+        <span class="chain-tag">BNB Chain</span><span class="chain-tag">Avalanche</span>
+        <span class="chain-tag">+30 more</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<section id="features">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">Features</span>
+      <h2 class="section-title">More ways to use<br><span class="gradient-text-gold">CryptoSage</span></h2>
+      <p class="section-desc" style="margin:14px auto 0">Explore the tools for tracking, research and practice. Some features require Pro or Premium.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card anim anim-d1">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3>AI Predictions & Signals</h3>
+        <p>Compare estimated ranges for different timeframes and see the signals behind each forecast.</p>
+      </div>
+      <div class="feature-card anim anim-d2">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+
+        <h3>Paper Trading</h3>
+        <p>Use $100,000 in virtual funds to practice market, limit and stop orders with Pro or Premium.</p>
+      </div>
+      <div class="feature-card anim anim-d3">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12l7-7"/><path d="M16 2h6v6"/></svg></div>
+        <h3>Market Sentiment</h3>
+        <p>See how Fear &amp; Greed readings have changed over the last day, week and month.</p>
+      </div>
+      <div class="feature-card anim anim-d4">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+        <h3>Market Heat Maps</h3>
+        <p>Compare price changes in tiles, a grid or a bar chart. Tap a coin for a closer look.</p>
+      </div>
+      <div class="feature-card anim anim-d1">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+        <h3>Smart Alerts</h3>
+        <p>Get three price alerts for free. Pro adds unlimited price alerts and more conditions.</p>
+      </div>
+      <div class="feature-card anim anim-d2">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16l4-8 4 4 4-6"/></svg></div>
+        <h3>Professional Charting</h3>
+        <p>Compare indicators such as RSI and MACD on built-in charts or switch to TradingView.</p>
+      </div>
+      <div class="feature-card anim anim-d3">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+        <h3>DeFi, NFTs & Wallets</h3>
+        <p>Track DeFi positions, NFT collections, and Ledger/Trezor hardware wallets across major chains. Monitor yield farming, liquidity pools, and staking rewards.</p>
+      </div>
+      <div class="feature-card anim anim-d4">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M21 3l-7 7"/><path d="M3 3l7 7"/><path d="M3 21l7-7"/><path d="M21 21l-7-7"/><path d="M16 21h5v-5"/><path d="M8 21H3v-5"/></svg></div>
+        <h3>Arbitrage Scanner</h3>
+        <p>Compare the price of the same coin across exchanges and follow changes in the spread.</p>
+      </div>
+      <div class="feature-card anim anim-d1">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg></div>
+        <h3>Stocks & Commodities</h3>
+        <p>Follow stocks, ETFs and commodities such as gold and oil alongside your crypto.</p>
+      </div>
+      <div class="feature-card anim anim-d2">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h6"/></svg></div>
+        <h3>Tax Reports & Harvesting</h3>
+        <p>Organize your transaction history and review gains and losses in a report you can share with a tax professional.</p>
+      </div>
+      <div class="feature-card anim anim-d3">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8"/><path d="M10 10h8"/><path d="M10 14h4"/></svg></div>
+        <h3>News Feed & Events</h3>
+        <p>Follow headlines and check the calendar for upcoming token unlocks and network updates.</p>
+      </div>
+      <div class="feature-card anim anim-d4">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg></div>
+        <h3>iOS Widgets</h3>
+        <p>Check prices, portfolio value and market sentiment from your iPhone Home Screen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<section id="how-it-works">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">Get Started</span>
+      <h2 class="section-title">Up and Running in <span class="gradient-text-gold">Minutes</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step anim"><div class="step-num">1</div><h3>Download</h3><p>Get CryptoSage on your iPhone. Start without an account or sign in with Apple.</p></div>
+      <div class="step anim"><div class="step-num">2</div><h3>Connect</h3><p>Add holdings manually, import a CSV or connect a supported exchange with a read-only key.</p></div>
+      <div class="step anim"><div class="step-num">3</div><h3>Get Insights</h3><p>Open your portfolio, set a price alert or ask AI a question. You decide whether AI can see your holdings.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<section id="pricing">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">Pricing</span>
+      <h2 class="section-title">Choose Your <span class="gradient-text-gold">Plan</span></h2>
+      <p class="section-desc" style="margin:14px auto 0">Start with free tracking, charts, watchlists and three price alerts. Prices below are in USD. Check the App Store for local prices and available plans.</p>
+      <div class="pricing-toggle-wrap">
+        <div class="pricing-toggle">
+          <button class="toggle-btn active" id="toggleMonthly" onclick="setPricing('monthly')">Monthly</button>
+
+          <button class="toggle-btn" id="toggleYearly" onclick="setPricing('yearly')">Yearly <span class="toggle-save">Save up to 49%</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card anim">
+        <h3>Free</h3><p class="price-sub">For tracking and research</p>
+        <div class="price-amount gradient-text-gold">$0</div><div class="price-period">forever</div>
+        <ul class="price-features">
+          <li>AI Chat (5/day)</li><li>AI Predictions (3/day, top 5 coins)</li>
+          <li>Portfolio tracking</li><li>Watchlist & market movers</li>
+          <li>3 price alerts</li><li>Exchange &amp; wallet connections</li>
+          <li class="off">Paper trading</li><li class="off">Whale tracking</li><li class="off">Tax reports</li>
+        </ul>
+        <a href="https://apps.apple.com/us/app/id6792761331" class="btn-outline" target="_blank" rel="noopener">Download Free</a>
+      </div>
+      <div class="price-card featured anim">
+        <div class="price-badge">Most Popular</div>
+        <h3>Pro</h3><p class="price-sub">For advanced alerts and paper trading</p>
+        <div class="price-amount gradient-text-gold">$9.99</div><div class="price-period">/month</div>
+        <ul class="price-features">
+          <li>AI Chat (30/day, all coins)</li><li>AI Predictions (15/day, all coins)</li>
+          <li>Paper Trading ($100K virtual)</li><li>Advanced alerts (RSI, volume, % move)</li>
+          <li>Whale tracking & smart money</li><li>Unlimited price alerts</li>
+          <li>Tax reports (2,500 txns)</li><li>AI risk reports</li><li>AI portfolio insights (5/day)</li>
+        </ul>
+        <a href="https://apps.apple.com/us/app/id6792761331" class="btn-gold" target="_blank" rel="noopener">Get Pro</a>
+      </div>
+      <div class="price-card anim">
+        <h3>Premium</h3><p class="price-sub">For higher AI limits and paper trading bots</p>
+        <div class="price-amount gradient-text-gold">$19.99</div><div class="price-period">/month</div>
+        <ul class="price-features">
+
+          <li>AI Chat (100/day, premium model)</li><li>AI Predictions (50/day)</li>
+          <li>Paper trading bots (DCA, Grid, Signal)</li><li>Derivatives tools</li>
+          <li>DeFi yield optimization</li>
+
+          <li>Unlimited tax transactions</li><li>AI coin insights (30/day)</li><li>AI portfolio insights (20/day)</li><li>Early access features</li>
+        </ul>
+        <a href="https://apps.apple.com/us/app/id6792761331" class="btn-gold" target="_blank" rel="noopener">Get Premium</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<section id="faq">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Common <span class="gradient-text-gold">Questions</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q">What is CryptoSage AI?<span class="faq-icon">+</span></button><div class="faq-a"><p>CryptoSage is an iPhone app for tracking holdings across exchanges and wallets. Compare prices, follow news, set alerts and ask AI to explain market moves.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Can I use AI without sharing my portfolio?<span class="faq-icon">+</span></button><div class="faq-a"><p>Yes. You can ask market questions with general AI permission alone. Sharing your real holdings is optional and off by default. To enable it or turn it off again, open Settings → Privacy &amp; Analytics → Share Portfolio With AI.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Which exchanges can I connect?<span class="faq-icon">+</span></button><div class="faq-a"><p>Connect supported accounts at Coinbase, Binance, Kraken, KuCoin, Bybit, OKX, Gemini and more using read-only keys. You can also track supported public wallet addresses.</p></div></div>
+      <div class="faq-item"><button class="faq-q">How does paper trading work?<span class="faq-icon">+</span></button><div class="faq-a"><p>Pro subscribers get $100,000 in virtual funds at live market prices. Place market, limit, and stop orders. Premium adds paper trading bots (DCA, Grid and Signal). The community screens in the app &mdash; leaderboard, profiles and the bot marketplace &mdash; are labelled &ldquo;Sample community&rdquo; inside the app: those profiles and results are examples, not real traders.</p></div></div>
+      <div class="faq-item"><button class="faq-q">How many coins are supported?<span class="faq-icon">+</span></button><div class="faq-a"><p>Thousands of cryptocurrencies via CoinGecko and Binance data feeds, plus stocks and commodities. Track DeFi positions on major protocols, NFT collections, and hardware wallets across major chains.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">What data leaves my iPhone?<span class="faq-icon">+</span></button><div class="faq-a"><p>Exchange API keys stay in your iPhone’s Keychain. AI requests use external services with your permission. Sharing real holdings is optional and off by default. The <a href="privacy-policy.html">privacy policy</a> explains what is sent for AI and what syncs if you create an account.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Does CryptoSage give financial advice?<span class="faq-icon">+</span></button><div class="faq-a"><p>No. Market data, AI answers, predictions and analysis in the app are for information and education only — CryptoSage is not a registered investment adviser and creates no fiduciary relationship. Paper trading uses virtual funds. You choose which strategies to run. Past performance does not guarantee future results.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+
+<section class="cta-section" id="signup">
+  <div class="container">
+    <h2 class="section-title anim">Ready for an AI built <span class="gradient-text-gold">around your portfolio?</span></h2>
+    <p class="section-desc anim" style="margin:16px auto 0;text-align:center">Free to start. Download it on the App Store today.</p>
+    <div class="download-action"><a href="https://apps.apple.com/us/app/id6792761331" class="btn-gold" target="_blank" rel="noopener">Download on the App Store <span aria-hidden="true">↗</span></a></div>
+    <p class="signup-intro">Or get occasional product updates.</p>
+    <form class="signup-form anim" onsubmit="handleSignup(event)">
+      <input type="email" id="signupEmail" placeholder="Enter your email" required>
+      <button type="submit" class="btn-gold">Keep me posted <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </form>
+    <p class="signup-fallback">For product updates, <a href="support.html">contact CryptoSage support</a>.</p>
+    <p class="anim" style="margin-top:12px;font-size:0.75rem;color:var(--muted-fg)">iOS only. No spam — occasional product updates.</p>
+  </div>
+</section>
+
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">
+  <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo"><img src="owl-logo-72.webp?v=37173a53649b" alt="" width="30" height="30" loading="lazy" style="width:30px;height:30px;border-radius:50%"><span><span class="gradient-text-gold">Crypto</span><span class="gradient-text-silver">Sage</span> AI</span></a>
+        <p>Track your holdings, follow the market and ask AI about the moves that matter to you.</p>
+      </div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#exchanges">Exchanges</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div class="footer-col footer-community">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="https://x.com/CryptoSageAI" target="_blank" rel="noopener" aria-label="X · CryptoSage AI (opens in a new tab)">X</a></li>
+          <li><a href="https://www.instagram.com/cryptosageai/" target="_blank" rel="noopener" aria-label="Instagram · CryptoSage AI (opens in a new tab)">Instagram</a></li>
+          <li><a href="https://www.youtube.com/channel/UCsMZiB2QT9Drp-TgMawomSA" target="_blank" rel="noopener" aria-label="YouTube · CryptoSage AI (opens in a new tab)">YouTube</a></li>
+          <li><a href="https://t.me/CryptoSageAl" target="_blank" rel="noopener">Telegram</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h4>Support &amp; Legal</h4><ul><li><a href="support.html">Support</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p><a href="https://hypersage.ai/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">An app by HyperSage AI Labs</a></p>
+      <p>&copy; 2026 CryptoSage AI. All rights reserved.</p>
+      <p>Not financial advice. Past performance does not guarantee future results.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="site-behavior.js?v=20261212a" defer></script>
+
+<script src="site-gallery.js?v=fec0e1de8259" defer></script>
+</body>
+</html>
